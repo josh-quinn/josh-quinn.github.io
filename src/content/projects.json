@@ -1,44 +1,44 @@
 [
  {
-  "name": "tick",
-  "url": "https://example.com/tick",
+  "name": "josh-quinn.github.io",
+  "url": "https://github.com/josh-quinn/josh-quinn.github.io",
+  "language": "TypeScript",
+  "updated": "2026-11-23",
+  "description": "This site: static pages on technical paper drawn in CSS, built test-first."
+ },
+ {
+  "name": "jq-skills",
+  "url": "https://github.com/josh-quinn/jq-skills",
+  "language": "Python",
+  "updated": "2026-11-21",
+  "description": "Agent skills for privacy audits, repo set-up and OpenSSF badges."
+ },
+ {
+  "name": "fu",
+  "url": "https://github.com/josh-quinn/fu",
+  "language": "Python",
+  "updated": "2026-11-15",
+  "description": "Park ideas mid-session, file them under the job you're on, and resume Claude Code or Copilot sessions later"
+ },
+ {
+  "name": "homebrew-tap",
+  "url": "https://github.com/josh-quinn/homebrew-tap",
+  "language": "Ruby",
+  "updated": "2026-11-09",
+  "description": "Homebrew tap for ali"
+ },
+ {
+  "name": "ali",
+  "url": "https://github.com/josh-quinn/ali",
   "language": "Go",
   "updated": "2026-11-09",
-  "description": "A tiny follow-up board: add, list and move items along."
+  "description": "Create, find and organise zsh aliases, sub-aliases, placeholders and environments from the terminal, without touching .zshrc"
  },
  {
-  "name": "kit",
-  "url": "https://example.com/kit",
-  "language": "Python",
-  "updated": "2026-11-02",
-  "description": "A few small reusable modules for folders and files."
- },
- {
-  "name": "scratch",
-  "url": "https://example.com/scratch",
-  "language": "Shell",
-  "updated": "2026-10-20",
-  "description": "Run one command in a throwaway folder."
- },
- {
-  "name": "paper-grid",
-  "url": "https://example.com/paper-grid",
-  "language": "CSS",
-  "updated": "2026-10-11",
-  "description": "An engineering grid drawn in CSS gradients."
- },
- {
-  "name": "pixel-scenes",
-  "url": "https://example.com/pixel-scenes",
-  "language": "TypeScript",
-  "updated": "2026-09-30",
-  "description": "24 by 18 character maps drawn as SVG rectangles."
- },
- {
-  "name": "sample-notes",
-  "url": "https://example.com/sample-notes",
-  "language": "Markdown",
-  "updated": "2026-09-12",
+  "name": "task-dashboard",
+  "url": "https://github.com/josh-quinn/task-dashboard",
+  "language": "JavaScript",
+  "updated": "2026-10-25",
   "description": ""
  }
 ]

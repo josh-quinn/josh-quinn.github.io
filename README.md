@@ -34,17 +34,19 @@ Pages hold no text of their own. Everything on the home page comes from four JSO
 | `terminal.json` | the terminals: file tree, tools, demos, the journey scenes, help |
 | `projects.json` | the repos listed under "More projects", and the ones a section links to |
 
-The files in the repo are a **fictional sample**. To use your own content without committing it, put
-files with the same names in a folder outside the tracked files and point `SITE_CONTENT_DIR` at it
-(per file: a file you leave out falls back to the sample). Mine live in the gitignored
-`.private/content/`:
+These are the live site's content: edit them, commit, and the site picks the change up.
+
+To try other content without touching them (a draft, or the fictional sample kept for tests), put
+files with the same names in a folder and point `SITE_CONTENT_DIR` at it (per file: a file you leave out
+falls back to `src/content/`):
 
 ```sh
-npm run dev:real       # dev server with SITE_CONTENT_DIR=.private/content
-npm run build:real     # the same, as a static build
+npm run dev:sample     # dev server with SITE_CONTENT_DIR=tests/fixtures/sample-content
+npm run build:sample   # the same, as a static build
+SITE_CONTENT_DIR=path/to/draft npm run dev
 ```
 
-`SITE_CONTENT_DIR=.private/content npm run test:unit` checks that your files fit the contract
+`SITE_CONTENT_DIR=path/to/draft npm run test:unit` checks that a content folder fits the contract
 (`tests/unit/content/content.test.ts`). In `home.json` text, `` `backticks` `` make `<code>`; nothing
 else is markup.
 

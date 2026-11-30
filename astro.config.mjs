@@ -19,9 +19,9 @@ const fontComparison = {
 
 /**
  * Site content (text, journey, projects, tools) lives in JSON files, not in pages. `@content/<file>`
- * resolves to `$SITE_CONTENT_DIR/<file>` when that file exists, else to the fictional default in
- * src/content/. So real content sits outside the repo's tracked files (for example in the gitignored
- * .private/content/), a file you leave out falls back to the sample, and nothing else changes.
+ * resolves to `$SITE_CONTENT_DIR/<file>` when that file exists, else to the committed file in
+ * src/content/. So a draft, or the fictional sample in tests/fixtures/sample-content/, can replace
+ * any of the files without touching the repo's tracked content, and nothing else changes.
  */
 const root = fileURLToPath(new URL('.', import.meta.url));
 const defaultDir = resolve(root, 'src/content');

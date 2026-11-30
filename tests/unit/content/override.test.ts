@@ -4,14 +4,14 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 
-// SITE_CONTENT_DIR: a file in that folder replaces the sample of the same name; a file left out falls
-// back to the sample. Proven with a real build into a temporary folder, because the override works through a
+// SITE_CONTENT_DIR: a file in that folder replaces the committed file of the same name; a file left out falls
+// back to src/content. Proven with a real build into a temporary folder, because the override works through a
 // bundler plugin (astro.config.mjs) and only a build shows whether it really wins.
 const dir = mkdtempSync(join(tmpdir(), 'site-content-'));
 afterAll(() => rmSync(dir, { recursive: true, force: true }));
 
 describe('SITE_CONTENT_DIR', () => {
-  it('uses the files it has and falls back to the sample for the rest', () => {
+  it('uses the files it has and falls back to the committed default for the rest', () => {
     writeFileSync(
       join(dir, 'site.json'),
       JSON.stringify({ name: 'Override Probe', label: 'Probe label', summary: 'Probe summary.', nav: [], profiles: [] }),
@@ -26,8 +26,8 @@ describe('SITE_CONTENT_DIR', () => {
     expect(html).toContain('Override Probe'); // site.json came from the override
     expect(html).toContain('Probe summary.');
     expect(html).toContain('Probe label');
-    expect(html).not.toContain('Sample summary.'); // not the sample's summary
-    expect(html).toContain('The long way round'); // home.json fell back to the sample
-    expect(html).toContain('tick'); // so did terminal.json
+    expect(html).not.toContain('professional diver'); // and not the committed site.json summary
+    expect(html).toContain('My journey so far'); // home.json fell back to the committed default
+    expect(html).toContain('jq-skills'); // so did terminal.json and projects.json
   }, 120_000);
 });

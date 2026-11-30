@@ -7,11 +7,15 @@
    "terminal": "whoami",
    "id": "now",
    "label": "Now",
-   "title": "What they are up to",
+   "title": "Security, identity and the sea",
    "blocks": [
     {
      "type": "p",
-     "text": "A sample role at a sample organisation, a sample course in the evenings, and a book read one chapter a week. The terminal keeps it in `now.txt`."
+     "text": "By day I am a software engineer at Hewlett Packard Enterprise, working on cloud security and identity. In the rest of the time I study for an MSc in Artificial Intelligence at the University of Limerick, dive, sail, and work my way towards marine science."
+    },
+    {
+     "type": "p",
+     "text": "This page shows the code I make in the open and, further down, a few notes as I write them."
     }
    ]
   },
@@ -19,19 +23,15 @@
    "terminal": "journey",
    "id": "about",
    "label": "About",
-   "title": "The long way round",
+   "title": "My journey so far...",
    "blocks": [
-    {
-     "type": "p",
-     "text": "A sample route with ten stops, none of them real. The terminal runs it as a script, one scene per stop."
-    },
     {
      "type": "journey"
     }
    ]
   },
   {
-   "terminal": "tick",
+   "terminal": "fu",
    "id": "projects",
    "label": "Projects",
    "title": "Small tools, kept public",
@@ -39,71 +39,71 @@
     {
      "type": "heading",
      "level": 3,
-     "text": "tick"
+     "text": "fu"
     },
     {
      "type": "p",
-     "text": "A sample follow-up board. When a side idea turns up in the middle of a task, `tick add` files it under a job, so switching focus loses nothing."
+     "text": "A follow-up board for parked work. When a side idea turns up in the middle of a task, `fu add` files it under the job it belongs to, with the session to resume, so switching focus loses nothing."
     },
     {
      "type": "links",
      "items": [
       {
-       "label": "tick on GitHub",
-       "repo": "tick"
+       "label": "fu on GitHub",
+       "repo": "fu"
       }
      ]
     }
    ]
   },
   {
-   "terminal": "ticktui",
+   "terminal": "futui",
    "id": "board",
    "label": "Projects",
    "title": "The same board, as a TUI",
    "blocks": [
     {
      "type": "p",
-     "text": "Run with no arguments, `tick` opens a board: the follow-ups as a table, a highlighted row you move with the arrow keys, and `s` to move an item along from todo to doing to done. The terminal plays a short session with it."
+     "text": "Run with no arguments, `fu` opens a board: the follow-ups as a table, a highlighted row you move with the arrow keys, `s` to move an item along from todo to doing to done, and `.` to show the done ones again. The terminal plays a short session with it."
     }
    ]
   },
   {
-   "terminal": "kit",
-   "id": "kit",
+   "terminal": "skills",
+   "id": "skills",
    "blocks": [
     {
      "type": "heading",
      "level": 3,
-     "text": "kit"
+     "text": "jq-skills"
     },
     {
      "type": "p",
-     "text": "A few small reusable modules for folders and files. Each one does a single job."
+     "text": "Skills for Claude Code, Copilot and other agents that read `SKILL.md`. The privacy audit reads a tool without running it, traces where your data goes and gives a verdict; the others set up repos properly and work towards an OpenSSF badge honestly. `make link` links each one into the agents' folders."
     },
     {
      "type": "links",
      "items": [
       {
-       "label": "kit on GitHub",
-       "repo": "kit"
+       "label": "jq-skills on GitHub",
+       "repo": "jq-skills"
       }
      ]
     }
    ]
   },
   {
-   "terminal": "scratch",
-   "id": "scratch",
+   "terminal": "mini",
+   "id": "mini",
    "blocks": [
     {
      "type": "heading",
      "level": 3,
-     "text": "scratch"
+     "text": "mini"
     },
     {
      "type": "p",
-     "text": "Run one command in a throwaway folder: a prompt, a scratch directory, and nothing left behind when it ends."
+     "text": "A wrapper for disposable Copilot sessions on the command line: one prompt, a scratch folder, and nothing left behind when it ends."
     },
     {
      "type": "heading",
@@ -132,6 +132,6 @@
  "try": {
   "label": "Try it",
   "title": "Type into the terminal",
-  "text": "Type `help` for the commands, or `tick --help`. Every answer is canned, and nothing you type leaves this page."
+  "text": "Type `help` for the commands, or `fu --help`. Every answer is canned, and nothing you type leaves this page."
  }
 }

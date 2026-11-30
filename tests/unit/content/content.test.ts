@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { createSession, lineText, type TermData } from '../../../src/lib/terminal';
 import { renderRuns, SCENE_H, SCENE_W } from '../../../src/lib/pixels';
@@ -94,11 +96,18 @@ describe('terminal.json', () => {
   });
 });
 
-describe('the default (fictional) content in src/content', () => {
+describe('the committed content in src/content', () => {
   const files = ['site.json', 'home.json', 'projects.json', 'terminal.json'];
 
-  it('is marked as placeholder content and holds no private data', () => {
-    expect((readContent<{ meta: { placeholder: boolean } }>('terminal.json', true)).meta.placeholder).toBe(true);
+  it('holds no private data: no contact details, and none of the local forbidden terms', () => {
     for (const f of files) expect(() => assertNoPrivateData(readContentRaw(f, true)), f).not.toThrow();
+  });
+});
+
+describe('the fictional sample in tests/fixtures/sample-content', () => {
+  it('fits the same contract (SITE_CONTENT_DIR=tests/fixtures/sample-content npm run test:unit)', () => {
+    const sample = (n: string) => JSON.parse(readFileSync(join(process.cwd(), 'tests/fixtures/sample-content', n), 'utf8'));
+    expect(sample('terminal.json').meta.placeholder).toBe(true);
+    for (const f of ['site.json', 'home.json', 'projects.json', 'terminal.json']) expect(() => assertNoPrivateData(JSON.stringify(sample(f))), f).not.toThrow();
   });
 });
