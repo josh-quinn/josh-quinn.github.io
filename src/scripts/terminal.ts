@@ -14,7 +14,7 @@
  * eval, no innerHTML: every node is built with createElement and textContent or cloned from the
  * page, and nothing typed is kept beyond this page's memory.
  */
-import term from '../content/terminal.json';
+import term from '@content/terminal.json';
 import { createSession, type Line, type TermData } from '../lib/terminal';
 
 const IDLE_MS = 20_000;

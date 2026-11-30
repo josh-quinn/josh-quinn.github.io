@@ -6,14 +6,16 @@ import { renderRuns, SCENE_H, SCENE_W } from '../../../src/lib/pixels';
 import { assertNoPrivateData } from '../../privacy/patterns';
 
 const root = process.cwd();
-const raw = readFileSync(join(root, 'src/content/terminal.json'), 'utf8');
+// The engine is tested against a fixed sample (the canned notes tool and its board), so these tests
+// do not move when the site's own content does. The content itself is checked in content.test.ts.
+const raw = readFileSync(join(root, 'tests/unit/content/fixtures/terminal-sample.json'), 'utf8');
 const data: TermData = JSON.parse(raw);
 const resume = JSON.parse(readFileSync(join(root, 'src/content/resume.json'), 'utf8'));
 
 const text = (out: ReturnType<ReturnType<typeof createSession>['run']>) =>
   out.kind === 'lines' ? out.lines.map(lineText).join('\n') : out.kind;
 
-describe('terminal.json (fictional content)', () => {
+describe('terminal sample fixture (fictional)', () => {
   it('is marked as placeholder content', () => {
     expect((data as unknown as { meta: { placeholder: boolean } }).meta.placeholder).toBe(true);
   });
@@ -245,10 +247,11 @@ describe('help', () => {
 });
 
 describe('the notes TUI frames', () => {
-  const frames = tuiFrames(data.tui);
+  const tui = data.tui!;
+  const frames = tuiFrames(tui);
 
   it('has one frame per action plus the start, each with exactly one selected item', () => {
-    expect(frames).toHaveLength(data.tui.actions.length + 1);
+    expect(frames).toHaveLength(tui.actions.length + 1);
     for (const f of frames) {
       expect(f.columns.map((c) => c.name)).toEqual(['todo', 'doing', 'done']);
       expect(f.columns.flatMap((c) => c.items.filter((i) => i.selected))).toHaveLength(1);

@@ -26,6 +26,15 @@ export const PALETTE: Record<string, string> = {
   G: 'grass-dark',
   e: 'orange',
   w: 'snow',
+  // Extra pastels for scenes that need more than the base palette: sea, hills, sand, dark, foam, coral.
+  a: 'sea',
+  W: 'sea-deep',
+  f: 'foam',
+  n: 'hill',
+  N: 'hill-dark',
+  y: 'sand',
+  B: 'umber',
+  R: 'coral',
 };
 
 export interface Scene {

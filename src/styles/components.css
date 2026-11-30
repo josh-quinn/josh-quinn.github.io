@@ -32,10 +32,6 @@
   padding: 0 var(--gutter) var(--space-8);
 }
 
-.measure {
-  max-width: var(--measure);
-}
-
 /* Mono nav bar: uppercase, tracked Departure Mono links over a hairline. */
 .navbar {
   display: flex;
@@ -222,4 +218,130 @@
       color var(--duration-fast) var(--ease),
       border-color var(--duration-fast) var(--ease);
   }
+}
+
+/* ---------------------------------------------------------------------------------------
+ * Home page lists: plain hairline rows, the draft tag and the site footer. Tokens only.
+ * ------------------------------------------------------------------------------------- */
+
+.navbar a[aria-current] {
+  color: var(--ink);
+}
+
+.navbar a[aria-current="page"] {
+  text-decoration-line: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 0.4em;
+}
+
+/* Page intro: a mono label, a modest italic h1, one or two short paragraphs. */
+.intro .lede {
+  margin-bottom: var(--space-2);
+  color: var(--ink-soft);
+  font-style: italic;
+  font-size: var(--text-h3);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+}
+
+/* Plain rows separated by hairlines: never cards. */
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  margin: 0;
+  padding: var(--space-4) 0;
+  border-top: var(--border);
+}
+
+.row:last-child {
+  border-bottom: var(--border);
+}
+
+.row h3 {
+  margin: 0 0 var(--space-1);
+}
+
+.row h3 a {
+  color: var(--ink);
+  text-decoration-color: var(--line);
+}
+
+.row h3 a:hover {
+  text-decoration-color: var(--line-strong);
+}
+
+.row p {
+  margin: 0 0 var(--space-2);
+}
+
+.row .label {
+  margin-bottom: var(--space-1);
+}
+
+.more {
+  margin: var(--space-4) 0 0;
+}
+
+/* Draft tag: the one place the warm accent appears. */
+.tag {
+  display: inline-block;
+  margin-right: var(--space-2);
+  padding: 0 var(--space-2);
+  border: var(--border-width) solid var(--accent-warm);
+  border-radius: var(--radius-1);
+  color: var(--accent-warm);
+}
+
+.no-desc {
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* Site footer. */
+.site-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--space-8);
+  padding-top: var(--space-4);
+  border-top: var(--border);
+}
+
+.site-foot .label {
+  margin: 0;
+}
+
+.site-foot ul {
+  display: flex;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-foot li {
+  margin: 0;
+}
+
+/* Small project headings inside a split's prose. */
+.split-prose h4 {
+  margin: 0 0 var(--space-1);
+  font-size: var(--text-h3);
+  font-weight: var(--weight-strong);
+  line-height: var(--leading-tight);
+}
+
+.split-prose h4 a {
+  color: var(--ink);
+  text-decoration-color: var(--line);
 }

@@ -1,5 +1,10 @@
 import { expect, test, type Page } from '@playwright/test';
 import { settle } from '../helpers/motion';
+import { rowOf, termData, tuiDemo } from '../helpers/content';
+import { lineText, type Line } from '../../src/lib/terminal';
+
+const tuiRow = rowOf(tuiDemo());
+const now = lineText((termData().fs['now.txt'] as Line[])[0]);
 
 // The demo loops (docs/decisions/0008-home-terminal-js.md, Amendment 1): each pane's demo is a
 // CSS loop on its own timer (a steps() clock on .t-screen). JS only picks the active section,
@@ -56,15 +61,15 @@ test('returning to a section restarts its loop from the start', async ({ page })
   expect((await clock(page, 2))!.time).toBeLessThan(600);
 });
 
-test('the notes TUI loop shows its board frames one after another', async ({ page }) => {
+test('the table TUI loop shows its board frames one after another', async ({ page }) => {
   await page.goto('/');
-  await toRow(page, 3);
+  await toRow(page, tuiRow);
   const visibleFrames = () =>
-    page.locator('.term[data-row="3"] .t-frame').evaluateAll((fs) => fs.filter((f) => getComputedStyle(f).display !== 'none' && Number(getComputedStyle(f).opacity) > 0.5).length);
+    page.locator(`.term[data-row="${tuiRow}"] .t-frame`).evaluateAll((fs) => fs.filter((f) => getComputedStyle(f).display !== 'none' && Number(getComputedStyle(f).opacity) > 0.5).length);
   await expect.poll(visibleFrames, { timeout: 5000 }).toBe(1);
-  const selected = () => page.locator('.term[data-row="3"] .t-frame').evaluateAll((fs) => {
+  const selected = () => page.locator(`.term[data-row="${tuiRow}"] .t-frame`).evaluateAll((fs) => {
     const f = fs.find((x) => getComputedStyle(x).display !== 'none' && Number(getComputedStyle(x).opacity) > 0.5);
-    return f?.querySelector('.t-sel')?.textContent ?? '';
+    return f?.querySelector('.t-trow.t-sel')?.textContent ?? '';
   });
   const seen = new Set<string>();
   for (let i = 0; i < 12; i++) {
@@ -144,8 +149,8 @@ test('under reduced motion nothing loops and every pane shows its final frame', 
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   for (const row of [1, 2, 3, 4]) expect(await clock(page, row)).toBeNull();
-  await expect(page.locator('.term[data-row="3"] .t-frame.t-final')).toBeVisible();
-  await expect(page.locator('.term[data-row="1"]')).toContainText('one chapter a week');
+  await expect(page.locator(`.term[data-row="${tuiRow}"] .t-frame.t-final`)).toBeVisible();
+  await expect(page.locator('.term[data-row="1"]')).toContainText(now.split(' · ')[0]);
 });
 
 test.describe('at 390px', () => {

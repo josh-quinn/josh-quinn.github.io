@@ -12,7 +12,7 @@
  * (several panes in one .split.story; the script shows the one for the section in view).
  */
 import PixelScene from './PixelScene.astro';
-import { buildLoop, type Line, type Output, type SceneData, type Seg, type Step, type TuiFrame } from '../lib/terminal';
+import { buildLoop, LOOP, type Line, type Output, type SceneData, type Seg, type Step, type TableFrame, type TuiFrame } from '../lib/terminal';
 import '../styles/terminal.css';
 
 export interface PlayedStep extends Step {
@@ -30,14 +30,19 @@ interface Props {
   scenes?: SceneData[];
   journey?: { intro: string; outro: string };
   frames?: TuiFrame[];
+  /** A table TUI, one frame per screen (fu's board): wraps and stacks rather than scrolling. */
+  tableFrames?: TableFrame[];
   class?: string;
 }
-const { name, title, label, foot, steps, row = 0, pos = 'solo', scenes = [], journey, frames = [], class: extra } = Astro.props;
+const { name, title, label, foot, steps, row = 0, pos = 'solo', scenes = [], journey, tableFrames = [], class: extra } = Astro.props;
+const frames = Astro.props.frames ?? [];
+const nFrames = frames.length || tableFrames.length;
+const tracks = (f: TableFrame, medium: boolean) => f.columns.filter((c) => !(medium && c.hide)).map((c) => c.width).join(' ');
 
 const hasOut = (o: Output) => (o.kind === 'lines' && o.lines.length > 0) || o.kind === 'journey';
 const plan = buildLoop(
   steps.map((s) => ({ chars: s.cmd.length, out: hasOut(s.out) })),
-  { scenes: scenes.length, frames: frames.length },
+  { scenes: scenes.length, frames: nFrames },
 );
 const segs = (line: Line): Seg[] => (typeof line === 'string' ? [line] : line);
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -55,7 +60,10 @@ const pad = (n: number) => String(n).padStart(2, '0');
     <span class="t-dot" aria-hidden="true"></span>
   </figcaption>
   <div class="t-screen" style={`--loop: ${plan.loop}`}>
-    <div class="t-feed">
+    <div
+      class="t-feed"
+      style={scenes.length ? `--base: ${plan.scenes[0]}; --every: ${LOOP.scene}; --n: ${scenes.length}` : undefined}
+    >
       {steps.map((s, i) => (
         <div class="t-step">
           <div class="t-line t-in t-r" style={`--t: ${plan.steps[i].cmd}; --chars: ${s.cmd.length}`}>
@@ -115,7 +123,42 @@ const pad = (n: number) => String(n).padStart(2, '0');
           })}
         </div>
       )}
-      {frames.length === 0 && (
+      {tableFrames.length > 0 && (
+        <div class="t-tui t-r" style={`--t: ${plan.frames[0].start}`}>
+          {tableFrames.map((f, i) => {
+            const final = i === tableFrames.length - 1;
+            const tone = (line: Line) => segs(line).map((g) => (typeof g === 'string' ? g : <span class={`t-${g[0]}`}>{g[1]}</span>));
+            return (
+              <div
+                class:list={['t-frame', 't-tframe', { 't-final': final }]}
+                style={`--s: ${plan.frames[i].start}; --e: ${plan.frames[i].end}; --tcols: ${tracks(f, false)}; --tcols-m: ${tracks(f, true)}`}
+                aria-hidden={final ? undefined : 'true'}
+              >
+                <div class="t-thead">
+                  <span class="t-ttitle">{f.title}</span>
+                  <span class="t-tabs">{f.tabs.map((t) => <span class:list={['t-tab', { 't-sel': t.on, 't-dim': !t.on }]}>{t.label}</span>)}</span>
+                  <span class="t-line t-tbar">{tone(f.bar)}</span>
+                </div>
+                <div class="t-table">
+                  <div class="t-trow t-thr">
+                    {f.columns.map((c) => <span class:list={['t-tc', { 't-hide-m': c.hide, 't-own': c.own }]}>{c.name}</span>)}
+                  </div>
+                  {f.rows.map((r) => (
+                    <div class:list={['t-trow', { 't-sel': r.selected }]}>
+                      {r.cells.map((cell, ci) => (
+                        <span class:list={['t-tc', { 't-hide-m': f.columns[ci]?.hide, 't-own': f.columns[ci]?.own }]}>{tone(cell)}</span>
+                      ))}
+                    </div>
+                  ))}
+                </div>
+                <div class="t-tkeys">{f.keys.map(([k, l]) => <span><span class="t-blue">{k}</span> {l}</span>)}</div>
+                <div class="t-line t-dim t-tui-foot">{f.status}</div>
+              </div>
+            );
+          })}
+        </div>
+      )}
+      {nFrames === 0 && (
         <div class="t-line t-end t-r" style={`--t: ${plan.end}`}>
           <span class="t-ps" aria-hidden="true">~ $ </span><span class:list={['t-cursor', { cursor: pos === 'first' }]} aria-hidden="true"></span>
         </div>

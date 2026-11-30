@@ -1,0 +1,137 @@
+{
+ "hero": {
+  "links": []
+ },
+ "story": [
+  {
+   "terminal": "whoami",
+   "id": "now",
+   "label": "Now",
+   "title": "What they are up to",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A sample role at a sample organisation, a sample course in the evenings, and a book read one chapter a week. The terminal keeps it in `now.txt`."
+    }
+   ]
+  },
+  {
+   "terminal": "journey",
+   "id": "about",
+   "label": "About",
+   "title": "The long way round",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "A sample route with ten stops, none of them real. The terminal runs it as a script, one scene per stop."
+    },
+    {
+     "type": "journey"
+    }
+   ]
+  },
+  {
+   "terminal": "tick",
+   "id": "projects",
+   "label": "Projects",
+   "title": "Small tools, kept public",
+   "blocks": [
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "tick"
+    },
+    {
+     "type": "p",
+     "text": "A sample follow-up board. When a side idea turns up in the middle of a task, `tick add` files it under a job, so switching focus loses nothing."
+    },
+    {
+     "type": "links",
+     "items": [
+      {
+       "label": "tick on GitHub",
+       "repo": "tick"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "terminal": "ticktui",
+   "id": "board",
+   "label": "Projects",
+   "title": "The same board, as a TUI",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Run with no arguments, `tick` opens a board: the follow-ups as a table, a highlighted row you move with the arrow keys, and `s` to move an item along from todo to doing to done. The terminal plays a short session with it."
+    }
+   ]
+  },
+  {
+   "terminal": "kit",
+   "id": "kit",
+   "blocks": [
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "kit"
+    },
+    {
+     "type": "p",
+     "text": "A few small reusable modules for folders and files. Each one does a single job."
+    },
+    {
+     "type": "links",
+     "items": [
+      {
+       "label": "kit on GitHub",
+       "repo": "kit"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "terminal": "scratch",
+   "id": "scratch",
+   "blocks": [
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "scratch"
+    },
+    {
+     "type": "p",
+     "text": "Run one command in a throwaway folder: a prompt, a scratch directory, and nothing left behind when it ends."
+    },
+    {
+     "type": "heading",
+     "level": 3,
+     "text": "More projects"
+    },
+    {
+     "type": "projects",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "terminal": "notes",
+   "id": "notes",
+   "label": "Notes",
+   "title": "Latest notes",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Three short sample notes, in draft. The terminal lists the folder and prints one."
+    }
+   ]
+  }
+ ],
+ "try": {
+  "label": "Try it",
+  "title": "Type into the terminal",
+  "text": "Type `help` for the commands, or `tick --help`. Every answer is canned, and nothing you type leaves this page."
+ }
+}

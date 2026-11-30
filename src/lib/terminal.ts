@@ -5,9 +5,10 @@
  * through the same code, so the demo and the live prompt always agree.
  *
  * A line is a string or a list of segments; a segment is a string or [tone, text], where
- * tone is one of dim, green, red, amber, blue, bold (terminal.css .t-<tone>).
+ * tone is one of dim, green, red, amber, blue, bold, sel (terminal.css .t-<tone>; sel is a
+ * highlighted row, as a TUI's cursor).
  */
-export type Tone = 'dim' | 'green' | 'red' | 'amber' | 'blue' | 'bold';
+export type Tone = 'dim' | 'green' | 'red' | 'amber' | 'blue' | 'bold' | 'sel';
 export type Seg = string | [Tone, string];
 export type Line = string | Seg[];
 
@@ -23,6 +24,8 @@ export interface Demo {
   label: string;
   foot: string;
   steps: Step[];
+  /** Name of a tool in `tools` whose `frames` this demo plays as a table TUI (its steps print nothing). */
+  tableFrames?: string;
 }
 
 export interface SceneData {
@@ -52,16 +55,59 @@ export interface TuiData {
   keys: string;
 }
 
+/**
+ * One screen of a table TUI (a board of rows, as fu's): a title, tabs, a status bar, a table and
+ * the key bar. Drawn as a grid, not preformatted text, so it wraps: columns marked hide "medium"
+ * drop on a narrow pane, and on a very narrow one (a phone, or zoomed text) each row stacks.
+ */
+export interface TableColumn {
+  name: string;
+  /** A grid track, such as "3ch" or "minmax(0, 1fr)". */
+  width: string;
+  hide?: 'medium';
+  /** Stacked, this cell starts a line of its own. */
+  own?: boolean;
+}
+
+export interface TableFrame {
+  title: string;
+  tabs: { label: string; on: boolean }[];
+  bar: Line;
+  columns: TableColumn[];
+  rows: { cells: Line[]; selected: boolean }[];
+  keys: [string, string][];
+  status: string;
+}
+
+/**
+ * A canned command-line tool (data-driven, like a man page with answers):
+ *   no args      -> subs[""] if there is one, else help
+ *   -h, --help   -> help
+ *   <args>       -> subs["<args joined by spaces>"] if there is one
+ *   <sub> --help -> subs["<sub> --help"], else help
+ *   <sub> ...    -> subs["<sub>"], else unknown (with {sub} filled in)
+ * complete lists the subcommands Tab offers after the tool's name. frames, if any, are the
+ * tool's TUI as a frame sequence (a demo loop); at the prompt its last frame prints.
+ */
+export interface ToolData {
+  help: Line[];
+  subs?: Record<string, Line[]>;
+  complete?: string[];
+  unknown?: string;
+  frames?: TableFrame[];
+}
+
 export interface TermData {
   persona: { name: string; role: string };
   home: string;
   user: string;
   fs: Record<string, FsNode>;
   help: Line[];
-  notes: { start: Note[]; help: Line[] };
+  notes?: { start: Note[]; help: Line[] };
   journey: { intro: string; outro: string; scenes: SceneData[] };
-  tui: TuiData;
-  demos: Record<'whoami' | 'notes' | 'tui' | 'journey' | 'try', Demo>;
+  tui?: TuiData;
+  tools?: Record<string, ToolData>;
+  demos: Record<string, Demo> & { try: Demo };
 }
 
 /** Split a command line on whitespace, keeping "double" or 'single' quoted words together. */
@@ -93,7 +139,9 @@ const commonPrefix = (xs: string[]) => xs.reduce((p, x) => {
 });
 
 export function createSession(data: TermData) {
-  const notes: Note[] = data.notes.start.map((n) => ({ ...n }));
+  const notes: Note[] = (data.notes?.start ?? []).map((n) => ({ ...n }));
+  const tools = data.tools ?? {};
+  const commands = [...COMMANDS.filter((c) => c !== 'notes' || data.notes), ...Object.keys(tools)].sort();
   const history: string[] = [];
   let cwd: string[] = [];
   const lines = (...l: Line[]): Output => ({ kind: 'lines', lines: l });
@@ -206,10 +254,24 @@ export function createSession(data: TermData) {
           [[STATUS_TONE[s], s]],
           ...notes.filter((n) => n.status === s).map((n) => `  · ${n.text}`),
         ]),
-        [['dim', data.tui.keys]],
+        ...(data.tui ? [[['dim', data.tui.keys]] as Line] : []),
       );
     }
-    return lines(...data.notes.help);
+    return lines(...(data.notes?.help ?? []));
+  };
+
+  const tool = (t: ToolData, cmd: string, args: string[]): Output => {
+    const subs = t.subs ?? {};
+    const key = args.join(' ');
+    if (!args.length) return lines(...(Object.hasOwn(subs, '') ? subs[''] : t.help));
+    if (args[0] === '-h' || args[0] === '--help') return lines(...t.help);
+    if (Object.hasOwn(subs, key)) return lines(...subs[key]);
+    if (args[1] === '--help' || args[1] === '-h') {
+      const h = `${args[0]} --help`;
+      return lines(...(Object.hasOwn(subs, h) ? subs[h] : t.help));
+    }
+    if (Object.hasOwn(subs, args[0])) return lines(...subs[args[0]]);
+    return lines((t.unknown ?? `${cmd}: {sub}: not in this demo; try ${cmd} --help`).replaceAll('{sub}', args[0]));
   };
 
   function run(input: string, { record = true }: { record?: boolean } = {}): Output {
@@ -219,6 +281,7 @@ export function createSession(data: TermData) {
     if (!words.length) return lines();
     const [cmd, ...args] = words;
     if (JOURNEY_NAMES.has(cmd)) return { kind: 'journey' };
+    if (Object.hasOwn(tools, cmd)) return tool(tools[cmd], cmd, args);
     switch (cmd) {
       case 'help':
         return lines(...data.help);
@@ -233,7 +296,7 @@ export function createSession(data: TermData) {
       case 'cat':
         return cat(args);
       case 'notes':
-        return notesCmd(args);
+        return data.notes ? notesCmd(args) : lines(`command not found: ${cmd}`);
       case 'sh':
       case 'bash':
         return args.length && JOURNEY_NAMES.has(args[0]) ? { kind: 'journey' } : lines(`${cmd}: this terminal only has canned answers`);
@@ -260,8 +323,13 @@ export function createSession(data: TermData) {
     let cands: string[];
     let shownAs: string[];
     if (!words.length && !partial.includes('/')) {
-      cands = shownAs = COMMANDS.filter((c) => c.startsWith(partial));
-    } else if (words[0] === 'notes') {
+      cands = shownAs = commands.filter((c) => c.startsWith(partial));
+    } else if (words.length && Object.hasOwn(tools, words[0])) {
+      // A canned tool: its subcommands after its name, and nothing after that.
+      const subs = tools[words[0]].complete;
+      if (words.length > 1 || partial.includes('/') || !subs) return { kind: 'none' };
+      cands = shownAs = subs.filter((c) => c.startsWith(partial));
+    } else if (words[0] === 'notes' && data.notes) {
       if (words.length > 1 || partial.includes('/')) return { kind: 'none' };
       cands = shownAs = NOTES_SUBS.filter((c) => c.startsWith(partial));
     } else {

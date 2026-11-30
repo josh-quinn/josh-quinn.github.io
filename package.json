@@ -8,6 +8,8 @@
   },
   "scripts": {
     "dev": "astro dev",
+    "dev:real": "SITE_CONTENT_DIR=.private/content astro dev",
+    "build:real": "SITE_CONTENT_DIR=.private/content astro build",
     "build": "astro build",
     "preview": "astro preview",
     "lint": "astro check",

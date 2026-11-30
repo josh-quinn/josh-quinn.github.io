@@ -4,8 +4,9 @@ import { expect, test, type Page } from '@playwright/test';
 import { distDir, htmlFiles, urlPathOf } from '../helpers/dist';
 
 // DESIGN.md: technical paper, islands, CSS-only motion (none under reduced motion).
-// Client JS policy (docs/decisions/0008-home-terminal-js.md): only the home page may ship
-// one first-party module script, for the terminal. Every other page is JS-free.
+// Client JS policy (docs/decisions/0008-home-terminal-js.md, amended by 0009-theme-script.md):
+// every page may carry the tiny inline theme script (it only reads and writes the saved theme);
+// only the home page may also ship one first-party module script, for the terminal.
 
 /**
  * Inspect built HTML through a real DOM (a context with JavaScript disabled, so nothing in the
@@ -53,23 +54,33 @@ test.describe('client JavaScript policy', () => {
   // JS disabled: setContent parses the markup without executing anything in it.
   test.use({ javaScriptEnabled: false });
 
-  test('no built page except the home page ships client JavaScript', async ({ page }) => {
+  // The theme script: inline, classic, self-contained, and about the saved theme only.
+  const isThemeScript = (x: { type: string; inline: boolean; text: string }) =>
+    x.inline &&
+    x.type === '' &&
+    /localStorage/.test(x.text) &&
+    !/https?:|\/\/\w|\bimport\b|\bfetch\b|XMLHttpRequest|WebSocket|sendBeacon|\beval\b|document\.write|new Function/.test(x.text);
+
+  test('no built page except the home page ships client JavaScript beyond the theme script', async ({ page }) => {
     const files = htmlFiles();
     expect(files.length).toBeGreaterThan(0);
     const others = files.filter((f) => urlPathOf(f) !== '/');
     expect(others.length).toBeGreaterThan(0);
     for (const f of others) {
       const { scripts, problems } = await inspect(page, readFileSync(f, 'utf8'));
-      expect(scripts, `${f} has a <script>`).toEqual([]);
+      expect(scripts.filter((x) => !isThemeScript(x)), `${f} has a script that is not the theme script`).toEqual([]);
+      expect(scripts.length, `${f}: at most the head script and the switch script`).toBeLessThanOrEqual(2);
       expect(problems, f).toEqual([]);
     }
   });
 
-  test('the home page ships at most one first-party module script and nothing else', async ({ page }) => {
+  test('the home page ships the theme script and at most one first-party module script', async ({ page }) => {
     const home = htmlFiles().find((f) => urlPathOf(f) === '/');
     expect(home, 'dist/index.html is built').toBeTruthy();
-    const { scripts, problems } = await inspect(page, readFileSync(home!, 'utf8'));
-    expect(scripts.length, 'at most one <script> on the home page').toBeLessThanOrEqual(1);
+    const { scripts: all, problems } = await inspect(page, readFileSync(home!, 'utf8'));
+    const scripts = all.filter((x) => !isThemeScript(x));
+    expect(all.length - scripts.length, 'the two theme scripts').toBeLessThanOrEqual(2);
+    expect(scripts.length, 'at most one other <script> on the home page').toBeLessThanOrEqual(1);
     for (const s of scripts) {
       expect(s.type, 'the only script is type="module"').toBe('module');
       // Astro may inline a small module (no src) or emit /_astro/*.js. A src must be first-party:
@@ -235,7 +246,7 @@ test.describe('home page', () => {
         mediaLeft: media.getBoundingClientRect().left,
         proseLeft: prose.getBoundingClientRect().left,
         captions: !!media.querySelector('.island-bar .label') && !!media.querySelector('.island-foot .label'),
-        h2: [...prose.querySelectorAll('h2')].map((h) => ({ style: getComputedStyle(h).fontStyle, size: parseFloat(getComputedStyle(h).fontSize) })),
+        h2: [...split.querySelectorAll('.split-prose h2')].map((h) => ({ style: getComputedStyle(h).fontStyle, size: parseFloat(getComputedStyle(h).fontSize) })),
         body: parseFloat(getComputedStyle(document.body).fontSize),
         h1: parseFloat(getComputedStyle(document.querySelector('h1')!).fontSize),
       };

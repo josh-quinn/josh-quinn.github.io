@@ -1,0 +1,49 @@
+---
+/*
+ * Page shell: announcement bar, mono nav bar, main, footer. All text comes from site.json.
+ */
+import Base from '../layouts/Base.astro';
+import { siteInfo } from '../lib/content';
+
+interface Props {
+  title: string;
+  description?: string;
+  /* The home story uses a wider container (terminal.css .page-story). */
+  wide?: boolean;
+}
+const { title, description, wide = false } = Astro.props;
+const exact = Astro.url.pathname;
+const { name, location, announcement, nav, profiles } = siteInfo;
+---
+<Base title={title} description={description}>
+  {announcement && (
+    <aside class="announce" aria-label="Announcement">
+      <p>{announcement}</p>
+    </aside>
+  )}
+  <div class:list={['page-wide', { 'page-story': wide }]}>
+    <header class="navbar">
+      <a class="navbar-brand" href="/">{name}</a>
+      {nav.length > 1 && (
+        <nav aria-label="Main">
+          <ul>
+            {nav.map((n) => (
+              <li><a href={n.href} aria-current={n.href === exact ? 'page' : undefined}>{n.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+      )}
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="site-foot">
+      <span class="label">{name}{location ? ` · ${location}` : ''}</span>
+      {profiles.length > 0 && (
+        <ul>
+          {profiles.map((p) => <li><a class="bracket" href={p.url}>{p.network}</a></li>)}
+        </ul>
+      )}
+    </footer>
+  </div>
+</Base>

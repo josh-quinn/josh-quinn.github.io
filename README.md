@@ -22,6 +22,32 @@ npm run deps           # no CSS framework or component kit in the dependencies
 npm run test:visual    # visual baselines, in the Linux Playwright image (needs Docker)
 ```
 
+## Content
+
+Pages hold no text of their own. Everything on the home page comes from four JSON files in
+`src/content/`, so you edit those and the site picks the change up:
+
+| File | What it holds |
+|---|---|
+| `site.json` | name, label, summary, announcement bar, nav, footer links |
+| `home.json` | the story: which demo sits beside which section, and the section text |
+| `terminal.json` | the terminals: file tree, tools, demos, the journey scenes, help |
+| `projects.json` | the repos listed under "More projects", and the ones a section links to |
+
+The files in the repo are a **fictional sample**. To use your own content without committing it, put
+files with the same names in a folder outside the tracked files and point `SITE_CONTENT_DIR` at it
+(per file: a file you leave out falls back to the sample). Mine live in the gitignored
+`.private/content/`:
+
+```sh
+npm run dev:real       # dev server with SITE_CONTENT_DIR=.private/content
+npm run build:real     # the same, as a static build
+```
+
+`SITE_CONTENT_DIR=.private/content npm run test:unit` checks that your files fit the contract
+(`tests/unit/content/content.test.ts`). In `home.json` text, `` `backticks` `` make `<code>`; nothing
+else is markup.
+
 The design system is `DESIGN.md` (tokens in `src/styles/tokens.css`). The AI design critic and
 auditor, and their calibration, are in `evals/` (see `evals/README.md`).
 

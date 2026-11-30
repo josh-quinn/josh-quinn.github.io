@@ -13,6 +13,13 @@ const { title, description } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
+    <script is:inline>
+      // Apply the saved theme before first paint, so there is no flash.
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <slot />
@@ -20,5 +27,18 @@ const { title, description } = Astro.props;
       <input class="theme-input" type="checkbox" id="theme" />
       <label class="bracket theme-toggle" for="theme" title="Switch between light and dark">Theme</label>
     </aside>
+    <script is:inline>
+      // Keep the switch in step with the saved theme, and remember each change.
+      (function () {
+        var box = document.getElementById('theme');
+        if (!box) return;
+        box.checked = document.documentElement.dataset.theme === 'light';
+        box.addEventListener('change', function () {
+          var next = box.checked ? 'light' : 'dark';
+          document.documentElement.dataset.theme = next;
+          try { localStorage.setItem('theme', next); } catch (e) {}
+        });
+      })();
+    </script>
   </body>
 </html>

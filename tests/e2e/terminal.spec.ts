@@ -1,11 +1,14 @@
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { settle, wheelToRow } from '../helpers/motion';
+import { homeData, termData, tuiDemo } from '../helpers/content';
+import { lineText } from '../../src/lib/terminal';
 
 // The home terminal's interactive layer (docs/decisions/0008-home-terminal-js.md).
-const data = JSON.parse(readFileSync(join(process.cwd(), 'src/content/terminal.json'), 'utf8'));
+const data = termData();
+const firstTool = Object.keys(data.tools ?? {})[0];
+const dirs = Object.entries(data.fs).filter(([n, v]) => !n.startsWith('.') && !Array.isArray(v)).map(([n]) => n).sort();
+const topLevel = Object.entries(data.fs).filter(([n]) => !n.startsWith('.')).map(([n, v]) => (Array.isArray(v) ? n : `${n}/`)).sort();
 
 test.use({ viewport: { width: 1280, height: 900 } });
 
@@ -36,7 +39,8 @@ async function type(page: Page, cmd: string) {
 
 test('the home page loads one bundled module script from /_astro/', async ({ page }) => {
   await page.goto('/');
-  const scripts = await page.locator('script').evaluateAll((s) => s.map((x) => ({ type: x.getAttribute('type'), src: x.getAttribute('src') })));
+  // (The tiny inline theme scripts are checked in tests/smoke/design.spec.ts.)
+  const scripts = await page.locator('script[type="module"]').evaluateAll((s) => s.map((x) => ({ type: x.getAttribute('type'), src: x.getAttribute('src') })));
   expect(scripts).toHaveLength(1);
   expect(scripts[0].type).toBe('module');
   expect(scripts[0].src).toMatch(/^\/_astro\/[\w.-]+\.js$/);
@@ -70,7 +74,7 @@ test('whoami prints the fictional name into the live output', async ({ page }) =
 test('help lists the commands', async ({ page }) => {
   const { log } = await openFirst(page);
   await type(page, 'help');
-  for (const c of ['whoami', 'cat <file>', 'notes ls', './my-journey.sh', 'clear', 'history']) await expect(log).toContainText(c);
+  for (const c of ['whoami', 'cat <file>', firstTool, './my-journey.sh', 'clear', 'history']) await expect(log).toContainText(c);
 });
 
 test('an unknown command prints command not found', async ({ page }) => {
@@ -79,12 +83,14 @@ test('an unknown command prints command not found', async ({ page }) => {
   await expect(log).toContainText('command not found: frobnicate');
 });
 
-test('notes and the journey answer from the canned data; clear empties the screen', async ({ page }) => {
+test('a tool and the journey answer from the canned data; clear empties the screen', async ({ page }) => {
   const { log } = await openFirst(page);
-  await type(page, 'notes ls');
-  await expect(log.locator('.t-line', { hasText: /3\s+todo\s+water the plants/ }).last()).toBeVisible();
+  const tool = data.tools![firstTool];
+  const sub = Object.keys(tool.subs ?? {}).find((k) => k && !k.includes(' ') && !k.startsWith('-') && tool.subs![k].length > 0)!;
+  await type(page, `${firstTool} ${sub}`);
+  await expect(log.locator('.t-line', { hasText: lineText(tool.subs![sub][0]).trim() }).last()).toBeVisible();
   await type(page, './my-journey.sh');
-  await expect(log.locator('.t-scenes').last().locator('svg[role="img"]')).toHaveCount(3);
+  await expect(log.locator('.t-scenes').last().locator('svg[role="img"]')).toHaveCount(data.journey.scenes.length);
   await type(page, 'clear');
   await expect(log.locator('.t-line')).toHaveCount(0);
   await expect(page.locator('.term[data-row="1"] .t-feed')).toBeHidden();
@@ -95,15 +101,16 @@ test('cd, ls and ll walk the fictional tree, and the prompt shows the cwd', asyn
   const ps = pane.locator('.t-prompt .t-ps');
   await expect(ps).toHaveText('~ $ ');
   await type(page, 'ls');
-  await expect(log).toContainText('about.txt  notes/  now.txt  projects/');
+  await expect(log).toContainText(topLevel.join('  '));
   await type(page, 'cd notes');
   await expect(ps).toHaveText('~/notes $ ');
   await type(page, 'll');
-  await expect(log).toContainText(/-rw-r--r--\s+sample\s+\d+ ideas\.md/);
+  const firstNote = Object.keys(data.fs.notes as object).sort()[0];
+  await expect(log).toContainText(new RegExp(`-rw-r--r--\\s+${data.user}\\s+\\d+ ${firstNote.replace(/\./g, '\\.')}`));
   await type(page, 'cd ..');
   await expect(ps).toHaveText('~ $ ');
   await type(page, 'll');
-  await expect(log).toContainText(/-rwxr-xr-x\s+sample\s+\d+ \.my-journey\.sh/);
+  await expect(log).toContainText(new RegExp(`-rwxr-xr-x\\s+${data.user}\\s+\\d+ \\.my-journey\\.sh`));
 });
 
 test.describe('Tab completion', () => {
@@ -145,7 +152,7 @@ test.describe('Tab completion', () => {
     const { input, log } = await openFirst(page);
     await page.keyboard.type('cd ');
     await page.keyboard.press('Tab');
-    await expect(log.locator('.t-line').last()).toHaveText('notes/  projects/');
+    await expect(log.locator('.t-line').last()).toHaveText(dirs.map((d) => `${d}/`).join('  '));
     await expect(input).toHaveValue('cd ');
     await page.keyboard.press('Control+U');
     await page.keyboard.type('whoami ');
@@ -349,17 +356,17 @@ test('with output taller than the pane, only the screen scrolls: the caption bar
   await expectBarAndPromptInView(page, 1);
 });
 
-test.describe('the notes TUI at 390px', () => {
+test.describe('the table TUI at 390px', () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
   for (const zoom of ['100%', '200%']) {
     test(`is readable and never clipped or scrolled sideways, root font ${zoom}`, async ({ page }) => {
       await page.goto('/');
       if (zoom !== '100%') await page.addStyleTag({ content: `html { font-size: ${zoom} !important; }` });
-      const tui = page.locator('.term[data-demo="tui"] .t-tui');
+      const tui = page.locator(`.term[data-demo="${tuiDemo()}"] .t-tui`);
       await tui.scrollIntoViewIfNeeded();
       const r = await tui.evaluate((el) => {
-        const items = [...el.querySelectorAll('.t-final li, .t-final .t-col-h, .t-final .t-tui-foot')] as HTMLElement[];
+        const items = [...el.querySelectorAll('.t-final .t-tc, .t-final .t-tkeys, .t-final .t-tui-foot')] as HTMLElement[];
         const pane = el.closest('.term')!.getBoundingClientRect();
         const box = el.getBoundingClientRect();
         return {
@@ -505,10 +512,10 @@ test('the try-it terminal is focusable and Esc returns focus to it', async ({ pa
   await expect(tryPane.getByRole('textbox')).toBeFocused();
 });
 
-test('input is printed as text, never markup, and nothing leaves the page', async ({ page }) => {
+test('input is printed as text, never markup, and nothing leaves the page', async ({ page, baseURL }) => {
   const off: string[] = [];
   page.on('request', (r) => {
-    if (!r.url().startsWith('http://localhost:4321/')) off.push(r.url());
+    if (!r.url().startsWith(`${baseURL}/`)) off.push(r.url());
   });
   const { log } = await openFirst(page);
   await type(page, 'echo <img src=x id=pwned>');

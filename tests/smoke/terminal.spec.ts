@@ -1,10 +1,10 @@
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
+import { homeData, termData, tuiDemo } from '../helpers/content';
 
 // The home-page Terminal component (DESIGN.md "Terminal"): final text is always in the DOM,
 // reduced motion shows final states, the story layout from 64rem, inline panes below it.
-const data = JSON.parse(readFileSync(join(process.cwd(), 'src/content/terminal.json'), 'utf8'));
+const data = termData();
+const home = homeData();
 const frames = (page: Page) =>
   page.evaluate(() => new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r()))));
 
@@ -13,25 +13,21 @@ test.describe('terminal without JavaScript', () => {
 
   test('every demo transcript is real text in the DOM', async ({ page }) => {
     await page.goto('/');
+    const story = home.story.map((r) => data.demos[r.terminal]);
     const terms = page.locator('.term');
-    await expect(terms).toHaveCount(5);
+    await expect(terms).toHaveCount(story.length + 1); // each story demo, plus try-it
     const all = (await terms.allTextContents()).join('\n');
-    for (const cmd of ['whoami', 'cat now.txt', 'notes add "water the plants"', 'notes ls', 'notes tui', '~/.my-journey.sh', 'help']) {
-      expect(all).toContain(cmd);
-    }
+    for (const d of story) for (const step of d.steps) expect(all, step.cmd).toContain(step.cmd);
     expect(all).toContain(data.persona.name);
-    expect(all).toContain('Example Organisation Alpha');
-    expect(all).toMatch(/3\s+todo\s+water the plants/);
     for (const s of data.journey.scenes) expect(all).toContain(s.title);
     // The scenes are images with text alternatives.
-    await expect(page.locator('.term svg[role="img"]')).toHaveCount(3);
-    // The notes TUI shows only its final board: the other frames exist only for the loop.
-    const tui = page.locator('.term[data-demo="tui"]');
+    await expect(page.locator('.term svg[role="img"]')).toHaveCount(data.journey.scenes.length);
+    // A table TUI shows only its final board: the other frames exist only for the loop.
+    const tui = page.locator(`.term[data-demo="${tuiDemo()}"]`);
     await expect(tui.locator('.t-frame.t-final')).toBeVisible();
     expect(await tui.locator('.t-frame:not(.t-final)').evaluateAll((fs) => fs.every((f) => getComputedStyle(f).display === 'none'))).toBe(true);
-    for (const col of ['todo', 'doing', 'done']) await expect(tui.locator('.t-frame.t-final')).toContainText(col);
     // Without JS the panes never stack: each sits beside its own chapter.
-    for (const row of [1, 2, 3, 4]) {
+    for (let row = 1; row <= story.length; row++) {
       const pane = await page.locator(`.term[data-row="${row}"]`).boundingBox();
       const prose = await page.locator(`.split-prose[data-row="${row}"]`).boundingBox();
       expect(pane!.x + pane!.width).toBeLessThanOrEqual(prose!.x);

@@ -7,8 +7,7 @@
  */
 
 :root {
-  /* Follows the OS; the theme switch (base.css) flips it. Colours below are light-dark(light, dark). */
-  color-scheme: light dark;
+  color-scheme: dark; /* dark is the default; the theme switch changes it, see below */
 
   /* Colour: warm paper, slate ink, one restrained accent. */
   --paper: light-dark(#ebe7e4, #16191d); /* (ref) */
@@ -142,20 +141,26 @@
   --px-grass-dark: #94ba8b;
   --px-orange: #f1ab76;
   --px-snow: #fbfaf6;
+  /* Extra pastels for scenes that need more than the base palette (sea, hills, sand, dark, foam, coral). */
+  --px-sea: #a7cbdf;
+  --px-sea-deep: #7fa7c2;
+  --px-foam: #e9f3f5;
+  --px-hill: #b2bfa9;
+  --px-hill-dark: #93a38f;
+  --px-sand: #efdcb6;
+  --px-umber: #43393a;
+  --px-coral: #e59a8e;
 }
 
-/* Theme switch (a checkbox in Base.astro, no script): checked means "the opposite of the OS".
- * With no OS preference the site is light, so checked there means dark. */
-@media (prefers-color-scheme: dark) {
-  :root:has(.theme-input:checked) {
-    color-scheme: light;
-  }
+/* Theme switch. Dark is the default. Without script, a checkbox switches to light (:has) until
+ * the page changes. With script (Base.astro) the choice is stored and set as data-theme on <html>. */
+:root:not([data-theme]):has(.theme-input:checked),
+:root[data-theme="light"] {
+  color-scheme: light;
 }
 
-@media (prefers-color-scheme: light) {
-  :root:has(.theme-input:checked) {
-    color-scheme: dark;
-  }
+:root[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 @media (min-width: 48rem) {

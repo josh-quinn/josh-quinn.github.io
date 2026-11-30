@@ -247,6 +247,15 @@ figure.term {
 .px-grass-dark { fill: var(--px-grass-dark); }
 .px-orange { fill: var(--px-orange); }
 .px-snow { fill: var(--px-snow); }
+/* Extra pastels for scenes that need more than the base palette. */
+.px-sea { fill: var(--px-sea); }
+.px-sea-deep { fill: var(--px-sea-deep); }
+.px-foam { fill: var(--px-foam); }
+.px-hill { fill: var(--px-hill); }
+.px-hill-dark { fill: var(--px-hill-dark); }
+.px-sand { fill: var(--px-sand); }
+.px-umber { fill: var(--px-umber); }
+.px-coral { fill: var(--px-coral); }
 
 /* ----- Story prose and the sections after it ------------------------------------------- */
 
@@ -285,7 +294,10 @@ figure.term {
 
 /* Each pane and its prose share a grid row, so a sticky pane stays beside its own prose. */
 @media (min-width: 64rem) {
+  /* The pane column keeps at least 26ch: with large text on a wide window the prose track
+   * (--measure, in rem) would otherwise squeeze it to nothing. */
   .story {
+    grid-template-columns: minmax(min(26ch, 100%), 1fr) minmax(0, var(--measure));
     column-gap: var(--term-story-gap);
     row-gap: var(--space-8);
   }
@@ -359,6 +371,116 @@ figure.term {
 
 .t-tui-foot {
   margin: var(--space-2) 0 0;
+}
+
+/* ----- Table TUI (a board of rows, as fu's) -------------------------------------------- */
+
+/* Drawn as a grid, not preformatted text, so it never scrolls sideways: on a narrower pane the
+ * columns marked .t-hide-m drop, and on a very narrow one (a phone, or zoomed text) each row
+ * stacks, its .t-own cell on a line of its own. The breakpoints are in ch of the screen's font,
+ * so zoomed text stacks the rows the same way a phone does. */
+.t-screen {
+  container-type: inline-size;
+}
+
+.t-tframe {
+  font-size: var(--text-term-small);
+  line-height: var(--leading-tight);
+}
+
+.t-thead {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  align-items: baseline;
+  margin: 0 0 var(--space-2);
+}
+
+.t-ttitle {
+  flex-basis: 100%;
+  color: var(--term-dim);
+  text-align: center;
+}
+
+.t-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+}
+
+.t-tab {
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-1);
+}
+
+.t-tbar {
+  flex-basis: 100%;
+  min-height: 0;
+}
+
+.t-table {
+  display: grid;
+}
+
+.t-trow {
+  display: grid;
+  grid-template-columns: var(--tcols);
+  column-gap: var(--space-3);
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-1);
+}
+
+.t-thr {
+  font-weight: var(--weight-strong);
+}
+
+.t-tc {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.t-trow.t-sel {
+  font-weight: var(--weight-strong);
+}
+
+/* Tones inside the highlighted row give way to its own colour, so contrast holds. */
+.t-trow.t-sel [class^="t-"] {
+  color: inherit;
+}
+
+.t-tkeys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-3);
+  margin: var(--space-2) 0 0;
+}
+
+@container (width < 84ch) {
+  .t-trow {
+    grid-template-columns: var(--tcols-m);
+  }
+
+  .t-hide-m {
+    display: none;
+  }
+}
+
+@container (width < 46ch) {
+  .t-trow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-2);
+    padding-block: var(--space-1);
+  }
+
+  .t-trow.t-thr {
+    display: none;
+  }
+
+  .t-own {
+    flex-basis: 100%;
+    padding-left: var(--space-4);
+  }
 }
 
 /* ----- The demo loop -------------------------------------------------------------------- */
@@ -440,6 +562,18 @@ figure.term {
     display: block;
     grid-area: 1 / 1;
     opacity: clamp(0, min(var(--tick) - var(--s) + 1, var(--e) - var(--tick)), 1);
+  }
+}
+
+/* A long run of scenes scrolls like a terminal: once more than --fit have printed, the feed
+ * moves up one scene for each new one (the story pane has a fixed height). Paused, it stops
+ * moving and the live screen scrolls instead. */
+@media (prefers-reduced-motion: no-preference) and (min-width: 64rem) {
+  .term-js .story .is-playing:not(.is-paused) .t-feed[style*="--n"] {
+    --fit: 4;
+    --shown: clamp(0, round(down, (var(--tick) - var(--base)) / var(--every)) + 1, var(--n));
+
+    translate: 0 calc(-1 * clamp(0, var(--shown) - var(--fit), var(--n) - var(--fit)) * (74px + var(--space-2)));
   }
 }
 

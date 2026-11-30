@@ -1,6 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
-const port = 4321;
+// PW_PORT lets a run use its own preview server when something else (such as `npm run dev`) holds 4321.
+const port = Number(process.env.PW_PORT ?? 4321);
 
 export default defineConfig({
   testDir: 'tests',
