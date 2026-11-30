@@ -112,6 +112,35 @@
   color: var(--ink);
 }
 
+/* Theme switch: a visually hidden checkbox plus a bracket-link label, fixed bottom right.
+ * Pure CSS: tokens.css flips color-scheme when it is checked. */
+.theme-input {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.theme-toggle {
+  position: fixed;
+  z-index: 1;
+  right: var(--gutter);
+  bottom: var(--gutter);
+  cursor: pointer;
+}
+
+.theme-input:checked + .theme-toggle,
+.theme-toggle:hover {
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+.theme-input:focus-visible + .theme-toggle {
+  box-shadow: var(--shadow-focus);
+}
+
 /* Two-column split: a media island (left, sticky) beside a column of prose sections (right).
  * One column below 64rem (1024px), media first. */
 .split {

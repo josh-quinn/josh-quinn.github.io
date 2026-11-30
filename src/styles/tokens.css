@@ -7,35 +7,36 @@
  */
 
 :root {
-  color-scheme: light;
+  /* Follows the OS; the theme switch (base.css) flips it. Colours below are light-dark(light, dark). */
+  color-scheme: light dark;
 
   /* Colour: warm paper, slate ink, one restrained accent. */
-  --paper: #ebe7e4; /* (ref) */
-  --paper-deep: #dacbc2; /* (ref) */
-  --paper-raised: #f3f2f0; /* (ref) island surface */
-  --paper-cool: #eef1f3; /* (ref) terminal island body */
-  --ink: #252f3df5; /* (ref) = rgba(37,47,61,.96) */
-  --ink-soft: #384251dc; /* (ref) */
-  --muted: #5c5752; /* (ref) */
-  --link: #4b607c; /* (ref) = rgb(75,96,124) */
+  --paper: light-dark(#ebe7e4, #16191d); /* (ref) */
+  --paper-deep: light-dark(#dacbc2, #252a31); /* (ref) */
+  --paper-raised: light-dark(#f3f2f0, #1e2328); /* (ref) island surface */
+  --paper-cool: light-dark(#eef1f3, #191f26); /* (ref) terminal island body */
+  --ink: light-dark(#252f3df5, #ece8e3f2); /* (ref) = rgba(37,47,61,.96) */
+  --ink-soft: light-dark(#384251dc, #cbc7c2dc); /* (ref) */
+  --muted: light-dark(#5c5752, #a09b94); /* (ref) */
+  --link: light-dark(#4b607c, #9fb6d6); /* (ref) = rgb(75,96,124) */
   --link-hover: var(--ink);
   --accent: var(--link);
-  --accent-warm: #844f3b; /* (ref) sparing; never for large areas */
-  --line: #8b847d59; /* (ref) */
-  --line-strong: #5c57528c;
-  --selection: #4b607c24; /* (ref) */
-  --focus-ring: #4b607c80; /* (ref) */
+  --accent-warm: light-dark(#844f3b, #d6a088); /* (ref) sparing; never for large areas */
+  --line: light-dark(#8b847d59, #a8a29a40); /* (ref) */
+  --line-strong: light-dark(#5c57528c, #cbc7c26b);
+  --selection: light-dark(#4b607c24, #9fb6d63d); /* (ref) */
+  --focus-ring: light-dark(#4b607c80, #9fb6d6a6); /* (ref) */
 
   /* Technical paper (paper.css): engineering grid, cross marks, soft vignette. */
   --grid-cell: 20px; /* major cell */
   --grid-minor-step: calc(var(--grid-cell) / 5);
   --grid-cross-arm: 3px; /* cross mark length, centred on each major intersection */
-  --grid-minor: #252f3d08; /* (ref) */
-  --grid-major: #252f3d12; /* (ref) */
-  --grid-cross: #252f3d1d; /* (ref) */
-  --paper-vignette: #ebe7e426; /* (ref) */
-  --paper-fade: #ebe7e4d9; /* the grid fades out towards the bottom of the screen */
-  --paper-top-wash: #ebe7e48c; /* lightens the grid across the top half of the screen */
+  --grid-minor: light-dark(#252f3d08, #ece8e308); /* (ref) */
+  --grid-major: light-dark(#252f3d12, #ece8e312); /* (ref) */
+  --grid-cross: light-dark(#252f3d1d, #ece8e31d); /* (ref) */
+  --paper-vignette: light-dark(#ebe7e426, #16191d26); /* (ref) */
+  --paper-fade: light-dark(#ebe7e4d9, #16191dd9); /* the grid fades out towards the bottom of the screen */
+  --paper-top-wash: light-dark(#ebe7e48c, #16191d8c); /* lightens the grid across the top half of the screen */
 
   /* Type: one old-style serif (body and headings, italic for display) and a mono for UI. */
   --font-serif-brygada: "Brygada 1918", Georgia, "Times New Roman", serif;
@@ -97,6 +98,20 @@
   --duration-type: 1.2s; /* a typed terminal line, one step per character */
   --ease: ease;
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Theme switch (a checkbox in Base.astro, no script): checked means "the opposite of the OS".
+ * With no OS preference the site is light, so checked there means dark. */
+@media (prefers-color-scheme: dark) {
+  :root:has(.theme-input:checked) {
+    color-scheme: light;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  :root:has(.theme-input:checked) {
+    color-scheme: dark;
+  }
 }
 
 @media (min-width: 48rem) {

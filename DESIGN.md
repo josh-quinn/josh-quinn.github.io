@@ -22,7 +22,7 @@ Compact, tidy and quiet, on technical paper. Text blocks are neat and justified-
 
 ## Colour
 
-Light only for now. Warm paper, slate ink, one restrained accent.
+Warm paper, slate ink, one restrained accent. Light and dark: every colour token is a `light-dark(light, dark)` pair, so the table below shows the light value and the dark pairs follow it. The site follows the OS setting, and the `[ THEME ]` switch (bottom right) flips it. The switch is a hidden checkbox in `Base.astro` and CSS only (`tokens.css` flips `color-scheme` with `:has()`), so there is no script. Its state lasts until the page changes; it is not remembered across pages.
 
 | Token | Value | Use |
 |---|---|---|
@@ -38,6 +38,8 @@ Light only for now. Warm paper, slate ink, one restrained accent.
 | `--line` / `--line-strong` | `#8b847d59` / `#5c57528c` | hairlines, underlines |
 | `--selection`, `--focus-ring` | `#4b607c24`, `#4b607c80` | selection and focus |
 
+Dark pairs: `--paper` `#16191d`, `--paper-deep` `#252a31`, `--paper-raised` `#1e2328`, `--paper-cool` `#191f26`, `--ink` `#ece8e3f2`, `--ink-soft` `#cbc7c2dc`, `--muted` `#a09b94`, `--link` / `--accent` `#9fb6d6`, `--accent-warm` `#d6a088`, `--line` `#a8a29a40`, `--line-strong` `#cbc7c26b`, `--selection` `#9fb6d63d`, `--focus-ring` `#9fb6d6a6`. The grid tokens use the light ink at the same low alphas, and the vignette, fade and top wash use dark paper.
+
 ## Paper
 
 The page sits on technical paper: an engineering grid on warm paper, fixed behind the content (`src/styles/paper.css`).
@@ -52,7 +54,7 @@ The page sits on technical paper: an engineering grid on warm paper, fixed behin
   - a fade (`--paper-fade`) that lets the grid fade out towards the bottom of the screen.
 - Both layers are drawn with CSS gradients. These are *structural* gradients (lines, marks, a fade), and `paper.css` is the only file stylelint allows them in. Decorative colour gradients are on the never list.
 
-Contrast: `--ink`, `--muted` and `--link` all meet WCAG AA for body text on `--paper` (checked by axe on every built page).
+Contrast: `--ink`, `--muted` and `--link` all meet WCAG AA for body text on `--paper` (checked by axe on every built page, and on the home page in dark).
 
 ## Layout
 

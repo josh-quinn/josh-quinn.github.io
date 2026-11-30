@@ -16,5 +16,9 @@ const { title, description } = Astro.props;
   </head>
   <body>
     <slot />
+    <aside aria-label="Theme">
+      <input class="theme-input" type="checkbox" id="theme" />
+      <label class="bracket theme-toggle" for="theme" title="Switch between light and dark">Theme</label>
+    </aside>
   </body>
 </html>
