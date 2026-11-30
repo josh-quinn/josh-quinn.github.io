@@ -102,13 +102,13 @@
   /* Terminal (terminal.css, DESIGN.md "Terminal"): a light terminal on the cool panel. Every
    * text colour meets WCAG AA (4.5:1) on --term-bg, --term-bar and --term-foot. */
   --term-bg: var(--paper-cool); /* (ref) screen */
-  --term-fg: #394352; /* (ref) text, 8.8:1 */
-  --term-dim: #5d636b; /* secondary output, 5.4:1 */
-  --term-green: #33684f; /* labels, "added", 5.7:1 */
-  --term-red: #962a3e; /* errors, 6.9:1 */
-  --term-amber: #7d6206; /* in progress, 5.1:1 */
+  --term-fg: light-dark(#394352, #d5dae0); /* (ref) text, 8.8:1 */
+  --term-dim: light-dark(#5d636b, #9ba2ac); /* secondary output, 5.4:1 */
+  --term-green: light-dark(#33684f, #82c8a3); /* labels, "added", 5.7:1 */
+  --term-red: light-dark(#962a3e, #f28c9c); /* errors, 6.9:1 */
+  --term-amber: light-dark(#7d6206, #dcb64c); /* in progress, 5.1:1 */
   --term-blue: var(--link); /* prompt, caption rule, live dot, 5.7:1 */
-  --term-bar: #e9edf0; /* caption bar */
+  --term-bar: light-dark(#e9edf0, #222a33); /* caption bar */
   --term-foot: var(--paper-raised); /* caption strip */
   --term-cursor: var(--term-fg);
   --font-term: "Commit Mono", ui-monospace, Menlo, Consolas, monospace;
