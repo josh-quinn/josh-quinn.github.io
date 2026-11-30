@@ -23,7 +23,7 @@ Compact, tidy and quiet, on technical paper. Text blocks are neat and justified-
 
 ## Colour
 
-Warm paper, slate ink, one restrained accent. Light and dark: every colour token is a `light-dark(light, dark)` pair, so the table below shows the light value and the dark pairs follow it. The site follows the OS setting, and the `[ THEME ]` switch (bottom right) flips it. The switch is a hidden checkbox in `Base.astro` and CSS only (`tokens.css` flips `color-scheme` with `:has()`), so there is no script. Its state lasts until the page changes; it is not remembered across pages.
+Warm paper, slate ink, one restrained accent. Light and dark: every colour token is a `light-dark(light, dark)` pair, so the table below shows the light value and the dark pairs follow it. **Dark is the default**, whatever the OS prefers. The `[ THEME ]` switch (bottom right of every page) changes it to light, and the choice is remembered across pages and reloads (`localStorage`, set on `<html>` as `data-theme` before first paint, ADR 0009). Without script it is a hidden checkbox that switches the theme for the page view (`tokens.css` flips `color-scheme` with `:has()`).
 
 | Token | Value | Use |
 |---|---|---|
@@ -79,7 +79,7 @@ Use them for small, self-contained things (a terminal snippet, a set of facts), 
 
 ## Components
 
-All in `src/styles/components.css`: CSS only, tokens only. The one JavaScript exception is the home-page terminal (see "Motion").
+All in `src/styles/components.css`: CSS only, tokens only. The only JavaScript is the home-page terminal and the theme scripts (see "Motion").
 
 - **Announcement bar** (`.announce`, an `aside` first in `body`): a thin full-width strip at the very top, on `--paper-cool` over a hairline, with one short centred italic serif line at `--text-detail`. At most one per page.
 - **Mono nav bar** (`header.navbar`): the site's links set directly on the paper, with a hairline underneath. The first link (`.navbar-brand`) is the site name; other links sit in a `ul`. All are Departure Mono, uppercase, at `--text-label`, tracked `--tracking-label`, not underlined, in `--ink-soft` (`--ink` for the brand, on hover and for `aria-current="page"`). It links only to pages that exist in the build.
@@ -91,7 +91,7 @@ All in `src/styles/components.css`: CSS only, tokens only. The one JavaScript ex
     - a caption bar (`figcaption.island-bar.t-bar`): a mono label title, a 2px `--term-blue` rule on the left and a live dot;
     - a screen (`.t-screen`) of steps, each a `kbd.t-cmd` command after an `aria-hidden` `~ $` and a `samp.t-out` of lines, with tones `.t-dim`, `.t-green`, `.t-red`, `.t-amber`, `.t-blue` and `.t-bold`. The screen may also hold pixel scenes (`.t-scenes`), or a TUI (`.t-tui`): a stack of `.t-frame` boards with todo, doing and done columns and a selected row (`.t-sel`, `--term-sel`). Only the last frame (`.t-final`) shows outside a playing loop; the others are `aria-hidden`;
     - a caption strip (`.island-foot.t-foot`): a mono label and, with JS, a `[ click to type ]` hint.
-  - **Content.** Every transcript is printed at build time by the canned session in `src/lib/terminal.ts` from `src/content/terminal.json`, the one data file for terminal content. That file holds the persona, a small fictional file tree, the TUI's start board and key actions, and the help text. It is real DOM text, so the final frame is there without JS and under reduced motion. Pixel scenes are inline SVG (`PixelScene.astro`, 24x18 maps, `role="img"` with alt text, `--px-*` fills).
+  - **Content.** The home page has no content of its own; see README "Content". Every transcript is printed at build time by the canned session in `src/lib/terminal.ts` from `terminal.json`: the persona, a small file tree, each canned tool (its help, subcommands, completions and TUI frames), the journey scenes, the demos, and the help text. The sections beside the panes come from `home.json`, the header and footer from `site.json`, the repos from `projects.json`. It is real DOM text, so the final frame is there without JS and under reduced motion. Pixel scenes are inline SVG (`PixelScene.astro`, 24x18 maps, `role="img"` with alt text, `--px-*` fills). A table TUI (`.t-table`, a tool's `frames`) wraps and stacks on narrow panes.
   - **Layouts.**
     - *Standalone:* one pane on its own (the home page's "try it" terminal).
     - *Beat:* a pane in a `.split-media` beside its `.split-prose`, sticky within its row. In `.split.story` this is the static layout from 64rem up: each pane sits beside its own chapter.
@@ -106,11 +106,11 @@ All in `src/styles/components.css`: CSS only, tokens only. The one JavaScript ex
 
 ## Motion
 
-CSS only. The only client JavaScript on the site is the home-page terminal's script (`docs/decisions/0008-home-terminal-js.md` and its Amendment 1). It is the demo controller and the mock terminal:
+CSS only, apart from two kinds of script. The two tiny inline theme scripts on every page (`docs/decisions/0009-theme-script.md`) only save and apply the theme. The only other client JavaScript is the home-page terminal's script (`docs/decisions/0008-home-terminal-js.md` and its Amendment 1). It is the demo controller and the mock terminal:
 - it picks the section most in view, restarts that section's CSS loop by re-adding a class, and pauses or resumes it with `animation-play-state`;
 - clicking a pane, or pressing Enter on it, pauses the loop and adds a prompt with canned output.
 
-JS never animates frame by frame and never maps scroll position to a frame. The mock terminal respects reduced motion. CV pages and every other page ship no JavaScript. Every animation is declared inside `@media (prefers-reduced-motion: no-preference)`, so with reduced motion nothing moves.
+JS never animates frame by frame and never maps scroll position to a frame. The mock terminal respects reduced motion. CV pages and every other page ship no JavaScript beyond the theme scripts. Every animation is declared inside `@media (prefers-reduced-motion: no-preference)`, so with reduced motion nothing moves.
 
 - **Rise and fade:** `.reveal` lines (opening label, paragraph, metadata) fade in and rise by `--rise` (6px), staggered by `--stagger` (90ms) through `.d1`-`.d6`.
 - **Focus-in:** the `h1` comes into focus from a slight blur.
@@ -147,7 +147,7 @@ All in `src/styles/tokens.css`. Components use only these (stylelint: `scale-unl
 - An oversized hero, or a giant centred headline.
 - Emoji icons, and stock icon sets.
 - Generic card grids, and, on this site's pages, drop shadows on cards or panels (see "Shadow").
-- Client-side JavaScript, including for motion. The sole exception is the home-page terminal's script (see "Motion"): it starts, restarts and pauses CSS loops and runs the mock terminal, but never animates anything itself.
+- Client-side JavaScript, including for motion. The exceptions are the tiny theme scripts (ADR 0009) and the home-page terminal's script (see "Motion"): it starts, restarts and pauses CSS loops and runs the mock terminal, but never animates anything itself.
 - Purple or indigo accents.
 - Pure black text or a pure white background.
 - Third-party names, logos or marks on the built site.

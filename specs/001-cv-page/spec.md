@@ -8,7 +8,7 @@
 
 **Input**: User description: "CV pages for a public personal site, rendered from `src/content/resume.json`. Routes: `/cv` (combined overview linking to each view and showing basics and summary), `/cv/engineering`, `/cv/ocean`, `/cv/life`. Static HTML, no client JS. An entry appears on every view listed in its `views` array. Contact is via LinkedIn and GitHub profile links only. Acceptance criteria must include:
 - no private data in any built HTML, using the patterns in `tests/privacy/patterns.ts`
-- no `<script>` tags on CV routes
+- no `<script>` tags on CV routes, other than the two inline theme scripts of ADR 0009
 - no horizontal overflow at 390px
 - zero axe violations
 - each view lists exactly the entries tagged for it
@@ -75,7 +75,7 @@ The owner publishes the CV on a public site. They need to know that no private d
 **Acceptance Scenarios**:
 
 1. **Given** the built site, **When** the privacy patterns run over the built HTML of every CV route, **Then** nothing matches.
-2. **Given** a CV route, **When** its HTML is inspected, **Then** it contains no `<script>` element.
+2. **Given** a CV route, **When** its HTML is inspected, **Then** it contains no `<script>` element other than the two inline theme scripts (ADR 0009).
 3. **Given** a 390px-wide screen, **When** a CV route is opened, **Then** nothing scrolls sideways.
 4. **Given** `/cv/foo/`, **When** it is requested, **Then** the response is the site's 404 page with status 404.
 
@@ -148,7 +148,7 @@ These terms are used by every requirement and acceptance criterion below.
 - **FR-006**: The only contact routes on any CV page MUST be the allowed profile links. No email address, phone number, `mailto:` or `tel:` link may appear.
 - **FR-007**: When `meta.placeholder` is `true`, every CV page MUST show, once and before its `h1`, a small, unobtrusive mono-style notice reading exactly "Sample content". When it is not `true`, no notice is shown. The 404 page never shows it.
 - **FR-008**: A request for any path that is not a built page, including `/cv/<anything other than the three views>/`, MUST get the site 404 page with HTTP status 404.
-- **FR-009**: CV pages and the 404 page MUST contain no client-side script: no `<script>` element, no inline event-handler attribute, no `javascript:` URL.
+- **FR-009**: CV pages and the 404 page MUST contain no client-side script other than the two inline theme scripts of ADR 0009 (`docs/decisions/0009-theme-script.md`): no other `<script>` element, no inline event-handler attribute, no `javascript:` URL.
 - **FR-010**: CV pages and the 404 page MUST contain nothing that matches the privacy patterns in `tests/privacy/patterns.ts` (the built-in patterns plus the terms in the gitignored `.private/forbidden.txt` when that file exists), and no year-shaped text.
 - **FR-011**: CV pages and the 404 page MUST follow `DESIGN.md`: grid-paper background, islands for small grouped facts (at most two per page), small mono labels, italic serif `h1`/`h2`, 18px body text, motion in CSS only and none under reduced motion, and no horizontal overflow at 390px.
 - **FR-012**: CV pages and the 404 page MUST have zero axe violations.
@@ -287,7 +287,7 @@ Each criterion is self-contained, and its expectations are computed from the con
 **Every page in route set R** (cross-cutting; each delivery slice tests its own routes)
 
 - **AC-30 Privacy**: The built HTML file of each route in R, read raw, attributes included, passes `assertNoPrivateData` from `tests/privacy/patterns.ts` with its default patterns: the built-in patterns plus `.private/forbidden.txt` terms when that file exists. The rendered body text of each route contains no match for `\b(19|20)\d{2}\b`.
-- **AC-31 No script**: The built HTML file of each route in R contains no `<script` (case-insensitive), no inline event-handler attribute (any element attribute whose full name matches `^on[a-z]+$`, case-insensitive, such as `onclick`, so that `content` and `controls` do not count), and no `javascript:` (case-insensitive). Loaded in the browser, `document.scripts.length` is 0.
+- **AC-31 No script**: The built HTML file of each route in R contains no `<script` (case-insensitive) other than the two inline theme scripts of ADR 0009 (each an inline classic script that mentions `localStorage`, with no `src` attribute and none of `http`, `//`, `import`, `fetch`, `eval`, `document.write`), no inline event-handler attribute (any element attribute whose full name matches `^on[a-z]+$`, case-insensitive, such as `onclick`, so that `content` and `controls` do not count), and no `javascript:` (case-insensitive). Loaded in the browser, `document.scripts.length` is at most 2 and every script is a theme script.
 - **AC-32 No overflow at 390px**: With a 390×844 viewport, after load and `document.fonts.ready`, `document.documentElement.scrollWidth` is at most `document.documentElement.clientWidth` on each route in R.
 - **AC-33 Accessibility**: An axe scan with the default rule set, run after the page's finite animations finish (as in `tests/a11y/axe.spec.ts`), reports zero violations on each route in R.
 - **AC-34 Reduced motion**: With `prefers-reduced-motion: reduce` emulated, `document.getAnimations()` is empty after load on each route in R.
@@ -335,7 +335,7 @@ AC-17 (the `CV overview` back-link on view pages) is owned by `CV3`, not `CV2`, 
 - **SC-002**: On every view, 100% of the entries tagged for it are shown, and 0 untagged entries are shown.
 - **SC-003**: The privacy patterns find 0 matches in every built CV page and the 404 page.
 - **SC-004**: Every CV page reads fully on a 390px-wide phone screen with no sideways scrolling, and has 0 accessibility violations in an automated scan.
-- **SC-005**: Every CV page shows its full content with scripting disabled, because it carries no script.
+- **SC-005**: Every CV page shows its full content with scripting disabled, because it needs no script (only the theme scripts, which change nothing but colours).
 - **SC-006**: Every CV page and the 404 page match their owner-approved look at phone (390px) and desktop (1280px) widths.
 - **SC-007**: Changing an entry's `views` in the content file and rebuilding moves it between views with no other edit.
 
