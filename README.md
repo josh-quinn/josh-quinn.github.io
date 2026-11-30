@@ -17,9 +17,44 @@ npm run lint           # astro check
 npm run test:unit      # Vitest
 npm run test:e2e       # Playwright against `astro preview` (build first)
 npm run test:a11y      # axe on every built page (also part of test:e2e)
+npm run lint:css       # stylelint: colour, font and spacing only from tokens
+npm run deps           # no CSS framework or component kit in the dependencies
+npm run test:visual    # visual baselines, in the Linux Playwright image (needs Docker)
 ```
 
-CI runs `build`, `unit` and `e2e` jobs on pull requests and pushes to `main`.
+## Content
+
+Pages hold no text of their own. Everything on the home page comes from four JSON files in
+`src/content/`, so you edit those and the site picks the change up:
+
+| File | What it holds |
+|---|---|
+| `site.json` | name, label, summary, announcement bar, nav, footer links |
+| `home.json` | the story: which demo sits beside which section, and the section text |
+| `terminal.json` | the terminals: file tree, tools, demos, the journey scenes, help |
+| `projects.json` | the repos listed under "More projects", and the ones a section links to |
+
+These are the live site's content: edit them, commit, and the site picks the change up.
+
+To try other content without touching them (a draft, or the fictional sample kept for tests), put
+files with the same names in a folder and point `SITE_CONTENT_DIR` at it (per file: a file you leave out
+falls back to `src/content/`):
+
+```sh
+npm run dev:sample     # dev server with SITE_CONTENT_DIR=tests/fixtures/sample-content
+npm run build:sample   # the same, as a static build
+SITE_CONTENT_DIR=path/to/draft npm run dev
+```
+
+`SITE_CONTENT_DIR=path/to/draft npm run test:unit` checks that a content folder fits the contract
+(`tests/unit/content/content.test.ts`). In `home.json` text, `` `backticks` `` make `<code>`; nothing
+else is markup.
+
+The design system is `DESIGN.md` (tokens in `src/styles/tokens.css`). The AI design critic and
+auditor, and their calibration, are in `evals/` (see `evals/README.md`).
+
+CI runs `build`, `unit`, `stylelint`, `deps`, `visual`, `e2e` and `privacy` jobs on pull
+requests and pushes to `main`.
 Pushes to `main` deploy to GitHub Pages.
 
 ## Gate

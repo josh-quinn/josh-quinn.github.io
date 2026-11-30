@@ -1,15 +1,119 @@
 ---
+/*
+ * Home: a story told by terminals. Contains no content of its own: the sections come from
+ * home.json, the transcripts from terminal.json, the repos from projects.json and the page
+ * header and footer from site.json (see src/lib/content.ts).
+ */
+import Shell from '../components/Shell.astro';
+import Terminal, { type PlayedStep } from '../components/Terminal.astro';
+import { createSession, type Demo } from '../lib/terminal';
+import { featuredRepos, fmtDate, homeContent, inline, projects, repoByName, siteInfo, termData } from '../lib/content';
+
+const data = termData;
+const session = createSession(data);
+const play = (demo: Demo): PlayedStep[] => demo.steps.map((s) => ({ ...s, out: session.run(s.cmd, { record: false }) }));
+const silent = (steps: PlayedStep[]): PlayedStep[] => steps.map((s) => ({ ...s, out: { kind: 'lines' as const, lines: [] } }));
+
+const rows = homeContent.story;
+const featured = featuredRepos(rows);
+const scenes = data.journey.scenes;
+const pad = (n: number) => String(n).padStart(2, '0');
+const sentence = (s: string) => s.charAt(0).toUpperCase() + s.slice(1) + '.';
+const { try: tryIt } = homeContent;
+const tryDemo = data.demos.try;
 ---
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
-    <title>Josh Quinn</title>
-  </head>
-  <body>
-    <main>
-      <h1>Josh Quinn</h1>
-      <p>Placeholder. Site under construction.</p>
-    </main>
-  </body>
-</html>
+<Shell title={siteInfo.name} description={siteInfo.summary} wide>
+  <div class="hero">
+    <span class="label reveal">{siteInfo.label}</span>
+    <h1>{siteInfo.name}</h1>
+    <p class="reveal d2">{siteInfo.summary}</p>
+    {homeContent.hero.links.length > 0 && (
+      <p class="reveal d3 links">
+        {homeContent.hero.links.map((l) => <a class="bracket" href={l.href}>{l.label}</a>)}
+      </p>
+    )}
+  </div>
+
+  <div class="split story">
+    {rows.map((row, i) => {
+      const demo = data.demos[row.terminal];
+      const n = i + 1;
+      const steps = play(demo);
+      const pos = i === 0 ? 'first' : i === rows.length - 1 ? 'last' : undefined;
+      const isJourney = row.terminal === 'journey';
+      const tableFrames = demo.tableFrames ? data.tools?.[demo.tableFrames]?.frames : undefined;
+      return (
+        <>
+          <div class="split-media" style={`--row: ${n}`}>
+            <Terminal
+              name={row.terminal}
+              row={n}
+              pos={pos}
+              title={demo.title}
+              label={demo.label}
+              foot={demo.foot}
+              steps={tableFrames ? silent(steps) : steps}
+              tableFrames={tableFrames}
+              scenes={isJourney ? scenes : undefined}
+              journey={isJourney ? { intro: data.journey.intro, outro: data.journey.outro } : undefined}
+            />
+          </div>
+          <div class="split-prose" data-row={n} style={`--row: ${n}`}>
+            <section class:list={[{ reveal: i === 0 }]} aria-labelledby={row.id}>
+              {row.label && <span class="label">{row.label}</span>}
+              {row.title && <h2 id={row.id}>{row.title}</h2>}
+              {row.blocks.map((b) => {
+                if (b.type === 'heading') {
+                  const H = `h${b.level}` as 'h2' | 'h3';
+                  return <H id={!row.title && row.blocks[0] === b ? row.id : undefined}>{b.text}</H>;
+                }
+                if (b.type === 'p') return <p set:html={inline(b.text)} />;
+                if (b.type === 'links') {
+                  const items = b.items.map((l) => ({ label: l.label, href: l.href ?? repoByName(l.repo ?? '')?.url })).filter((l) => l.href);
+                  return items.length > 0 && <p>{items.map((l) => <a class="bracket" href={l.href}>{l.label}</a>)}</p>;
+                }
+                if (b.type === 'journey') {
+                  return (
+                    <ol class="story-list">
+                      {scenes.map((s, k) => (
+                        <li>
+                          <span class="label">{pad(k + 1)} · {s.title}</span>
+                          {sentence(s.caption)}
+                        </li>
+                      ))}
+                    </ol>
+                  );
+                }
+                if (b.type === 'projects') {
+                  const more = projects.filter((p) => !featured.has(p.name)).slice(0, b.count);
+                  return (
+                    <ul class="rows">
+                      {more.map((p) => (
+                        <li class="row">
+                          <h4><a href={p.url}>{p.name}</a></h4>
+                          <p class:list={[{ 'no-desc': !p.description }]}>{p.description || 'No description yet.'}</p>
+                          <span class="meta">{[p.language, `updated ${fmtDate(p.updated)}`].filter(Boolean).join(' · ')}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  );
+                }
+              })}
+            </section>
+          </div>
+        </>
+      );
+    })}
+  </div>
+
+  <section class="try" aria-labelledby="try">
+    <span class="label">{tryIt.label}</span>
+    <h2 id="try">{tryIt.title}</h2>
+    <p set:html={inline(tryIt.text)} />
+    <Terminal name="try" class="t-try" title={tryDemo.title} label={tryDemo.label} foot={tryDemo.foot} steps={play(tryDemo)} />
+  </section>
+
+  <script>
+    import '../scripts/terminal.ts';
+  </script>
+</Shell>

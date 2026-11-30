@@ -1,0 +1,23 @@
+{
+ "name": "Josh Quinn",
+ "label": "Software Engineer, Security and Identity",
+ "summary": "Software engineer in cloud security and identity, and a professional diver and offshore sailor working towards marine science.",
+ "location": "Ireland",
+ "announcement": "Under construction: the CV and the notes are still to come.",
+ "nav": [
+  {
+   "label": "Home",
+   "href": "/"
+  }
+ ],
+ "profiles": [
+  {
+   "network": "GitHub",
+   "url": "https://github.com/josh-quinn"
+  },
+  {
+   "network": "LinkedIn",
+   "url": "https://www.linkedin.com/in/joshbquinn"
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "name": "Josh Quinn",
+ "label": "Sample Professional Title",
+ "summary": "Sample summary. This site shows a fictional persona while the real content is written and reviewed.",
+ "location": "Sample Region",
+ "announcement": "Sample content: everything here is a placeholder for a fictional persona.",
+ "nav": [
+  {
+   "label": "Home",
+   "href": "/"
+  }
+ ],
+ "profiles": [
+  {
+   "network": "GitHub",
+   "url": "https://github.com/example"
+  }
+ ]
+}

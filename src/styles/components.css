@@ -1,0 +1,347 @@
+/*
+ * Page components (DESIGN.md "Components"): announcement bar, mono nav bar, bracket links,
+ * the wide container and the two-column split with a sticky media island, the island's
+ * bottom caption strip and a typed terminal line. Tokens only (stylelint); CSS only; no
+ * motion under prefers-reduced-motion.
+ */
+
+/* Announcement bar: a thin full-width strip at the very top, one short italic serif line. */
+.announce {
+  margin: 0;
+  padding: var(--space-2) var(--gutter);
+  border-bottom: var(--border);
+  background-color: var(--paper-cool);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: var(--text-detail);
+  font-style: italic;
+  line-height: var(--leading-tight);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.announce p {
+  margin: 0;
+  text-align: inherit;
+}
+
+/* Wide container: the nav bar and a split use the wide measure; text inside keeps --measure. */
+.page-wide {
+  max-width: calc(var(--measure-wide) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 0 var(--gutter) var(--space-8);
+}
+
+/* Mono nav bar: uppercase, tracked Departure Mono links over a hairline. */
+.navbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0 0 var(--space-7);
+  padding: var(--space-4) 0 var(--space-3);
+  border-bottom: var(--border);
+}
+
+.navbar ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navbar li {
+  margin: 0;
+}
+
+.navbar a {
+  color: var(--ink-soft);
+  font-family: var(--font-ui);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  line-height: var(--leading-body);
+  text-decoration-line: none;
+  text-transform: uppercase;
+}
+
+.navbar .navbar-brand,
+.navbar a:hover,
+.navbar a[aria-current="page"] {
+  color: var(--ink);
+}
+
+/* Bracket link: [ LIKE THIS ]. Mono, uppercase, a faint raised fill and a hairline border.
+ * The brackets are generated with empty alt text, so they are not part of the link's name. */
+.bracket {
+  display: inline-block;
+  padding: var(--space-2) var(--space-4);
+  border: var(--border);
+  border-radius: var(--radius-1);
+  background-color: var(--paper-raised);
+  color: var(--ink-soft);
+  font-family: var(--font-ui);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  line-height: var(--leading-body);
+  text-decoration-line: none;
+  text-transform: uppercase;
+}
+
+.bracket::before {
+  margin-right: var(--space-2);
+  color: var(--muted);
+  content: "[" / "";
+}
+
+.bracket::after {
+  margin-left: var(--space-2);
+  color: var(--muted);
+  content: "]" / "";
+}
+
+.bracket:hover,
+.bracket[aria-current="page"] {
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+/* Theme switch: a visually hidden checkbox plus a bracket-link label, fixed bottom right.
+ * Pure CSS: tokens.css flips color-scheme when it is checked. */
+.theme-input {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.theme-toggle {
+  position: fixed;
+  z-index: 1;
+  right: var(--gutter);
+  bottom: var(--gutter);
+  cursor: pointer;
+}
+
+.theme-input:checked + .theme-toggle,
+.theme-toggle:hover {
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+.theme-input:focus-visible + .theme-toggle {
+  box-shadow: var(--shadow-focus);
+}
+
+/* Two-column split: a media island (left, sticky) beside a column of prose sections (right).
+ * One column below 64rem (1024px), media first. */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  margin: var(--space-7) 0 0;
+}
+
+.split-prose > section + section {
+  margin-top: var(--space-6);
+}
+
+.split-prose h2 {
+  font-size: var(--text-section);
+}
+
+@media (min-width: 64rem) {
+  .split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, var(--measure));
+    gap: var(--space-7);
+  }
+
+  .split-prose > section + section {
+    margin-top: var(--space-7);
+  }
+
+  .split-media .island {
+    position: sticky;
+    top: var(--space-6);
+  }
+}
+
+/* An island's bottom caption strip, the counterpart of .island-bar. */
+.island-foot {
+  padding: var(--space-2) var(--space-4);
+  border-top: var(--border);
+}
+
+.island-foot .label {
+  margin: 0;
+}
+
+/* A typed terminal line: set --chars to its length; it types itself once, then the output
+ * (.typed-out) appears. At rest, and under reduced motion, it is plain text. */
+.typed {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes type {
+    from {
+      width: 0;
+    }
+  }
+
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
+  }
+
+  .typed {
+    width: calc(var(--chars, 1) * 1ch);
+    animation: type var(--duration-type) steps(var(--chars, 1)) both;
+    animation-delay: var(--duration-enter);
+  }
+
+  .typed-out {
+    animation: appear var(--duration-fast) var(--ease) both;
+    animation-delay: calc(var(--duration-enter) + var(--duration-type));
+  }
+
+  .bracket {
+    transition:
+      color var(--duration-fast) var(--ease),
+      border-color var(--duration-fast) var(--ease);
+  }
+}
+
+/* ---------------------------------------------------------------------------------------
+ * Home page lists: plain hairline rows, the draft tag and the site footer. Tokens only.
+ * ------------------------------------------------------------------------------------- */
+
+.navbar a[aria-current] {
+  color: var(--ink);
+}
+
+.navbar a[aria-current="page"] {
+  text-decoration-line: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 0.4em;
+}
+
+/* Page intro: a mono label, a modest italic h1, one or two short paragraphs. */
+.intro .lede {
+  margin-bottom: var(--space-2);
+  color: var(--ink-soft);
+  font-style: italic;
+  font-size: var(--text-h3);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+}
+
+/* Plain rows separated by hairlines: never cards. */
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  margin: 0;
+  padding: var(--space-4) 0;
+  border-top: var(--border);
+}
+
+.row:last-child {
+  border-bottom: var(--border);
+}
+
+.row h3 {
+  margin: 0 0 var(--space-1);
+}
+
+.row h3 a {
+  color: var(--ink);
+  text-decoration-color: var(--line);
+}
+
+.row h3 a:hover {
+  text-decoration-color: var(--line-strong);
+}
+
+.row p {
+  margin: 0 0 var(--space-2);
+}
+
+.row .label {
+  margin-bottom: var(--space-1);
+}
+
+.more {
+  margin: var(--space-4) 0 0;
+}
+
+/* Draft tag: the one place the warm accent appears. */
+.tag {
+  display: inline-block;
+  margin-right: var(--space-2);
+  padding: 0 var(--space-2);
+  border: var(--border-width) solid var(--accent-warm);
+  border-radius: var(--radius-1);
+  color: var(--accent-warm);
+}
+
+.no-desc {
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* Site footer. */
+.site-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--space-8);
+  padding-top: var(--space-4);
+  border-top: var(--border);
+}
+
+.site-foot .label {
+  margin: 0;
+}
+
+.site-foot ul {
+  display: flex;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-foot li {
+  margin: 0;
+}
+
+/* Small project headings inside a split's prose. */
+.split-prose h4 {
+  margin: 0 0 var(--space-1);
+  font-size: var(--text-h3);
+  font-weight: var(--weight-strong);
+  line-height: var(--leading-tight);
+}
+
+.split-prose h4 a {
+  color: var(--ink);
+  text-decoration-color: var(--line);
+}

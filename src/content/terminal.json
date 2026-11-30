@@ -1,0 +1,3068 @@
+{
+ "meta": {
+  "placeholder": false,
+  "note": "The terminal content: file tree, tools, demos, journey scenes and help. Edit this file; the home page follows it."
+ },
+ "persona": {
+  "name": "Josh Quinn",
+  "role": "Software Engineer, Security and Identity"
+ },
+ "home": "/home/josh",
+ "user": "josh",
+ "help": [
+  [
+   [
+    "bold",
+    "commands"
+   ]
+  ],
+  "  help               this list",
+  "  ls [dir], ll       list files",
+  "  cd <dir>           change directory",
+  "  cat <file>         print a file (about.txt, now.txt, ...)",
+  "  whoami             who is here",
+  "  ./my-journey.sh    the long way round, in pixels",
+  "  fu                 the follow-up board: fu --help, fu ls, fu tree",
+  "  skills             the agent skills",
+  "  make -C projects/jq-skills link",
+  "  mini --help        disposable Copilot sessions",
+  "  clear, history",
+  [
+   [
+    "bold",
+    "keys"
+   ]
+  ],
+  "  Tab                complete (commands, subcommands, files)",
+  "  ↑ ↓                history",
+  "  Ctrl+A / Ctrl+E    line start / end",
+  "  Alt+← / Alt+→      word back / forward",
+  "  Ctrl+W / Ctrl+U    delete word / line",
+  "  Ctrl+L             clear the screen",
+  [
+   [
+    "dim",
+    "Esc leaves; Tab on an empty line moves on"
+   ]
+  ]
+ ],
+ "journey": {
+  "intro": "loading 10 stops …",
+  "outro": "done. still going.",
+  "scenes": [
+   {
+    "id": "west",
+    "title": "west of ireland",
+    "caption": "Croagh Patrick, the surf, a pint at Matt Molloy's",
+    "alt": "Pixel art: a cone-shaped mountain with a chapel on top, a surfer on a wave, and a pint of stout on a bar.",
+    "map": [
+     "ssssssssssssssssssssssss",
+     "ssssssssssssssssscccssss",
+     "ssssssswssssssssccccccss",
+     "ssssssnnnsssssssssssssss",
+     "sssssnnnNsssssssssssssss",
+     "ssssnnnnNNssssssswwwwsss",
+     "sssnnnnnNNNssssssmmmmsss",
+     "ssnnnnnnnNNNsssssBBBBsss",
+     "snnnnnnnnnNNNssssBBBBsss",
+     "nnnnnnnnnnnNNNsssBBBBsss",
+     "aaaaaaaaaaaaaaaaaBBBBaaa",
+     "aaaaaaaaaffaaaaaaBBBBaaa",
+     "aaaaaaakfWWfaaaaaBBBBaaa",
+     "aaaaaaakaWWWfaaaaBBBBaaa",
+     "WWWWWWbbbbWWWfWWWwBBwWWW",
+     "WWWWWWWWWWWWWWWWbbbbbbbb",
+     "yyyyyyyyyyyyyyyybDDDDDDb",
+     "yyyyyyyyyyyyyyyybDDDDDDb"
+    ]
+   },
+   {
+    "id": "music",
+    "title": "music college",
+    "caption": "performance and technology, and a lot of practice",
+    "alt": "Pixel art: an acoustic guitar, two musical notes and a piano keyboard.",
+    "map": [
+     "pppppppppppppppppppppppp",
+     "ppppppppppppppppkkkkkkpp",
+     "pppppppppDDpppppkppppkpp",
+     "ppppppppDDppppppkppppkpp",
+     "pppppppDDpppppkkkpppkkpp",
+     "ppppooDDppppppkkpppkkkpp",
+     "pppoooooopppppppppppkkpp",
+     "ppoookkooppppppppppppppp",
+     "ppooookkoopppppppkpppppp",
+     "pppoooooooppppppppkppppp",
+     "ppppoooooopppppppkkppppp",
+     "pppppooooppppppkkkpppppp",
+     "pppppppppppppppkkppppppp",
+     "bbbbbbbbbbbbbbbbbbbbbbbb",
+     "wkwkwwkwkwkwwkwkwwkwkwkw",
+     "wkwkwwkwkwkwwkwkwwkwkwkw",
+     "wwwwwwwwwwwwwwwwwwwwwwww",
+     "DDDDDDDDDDDDDDDDDDDDDDDD"
+    ]
+   },
+   {
+    "id": "barcelona",
+    "title": "barcelona",
+    "caption": "teaching English by the sea",
+    "alt": "Pixel art: tall stone spires, a palm tree, the sun, the sea and a beach with a towel.",
+    "map": [
+     "ssssssssssssssssssSSssss",
+     "sqsqssqsqsssssssSSSSssss",
+     "sqsqssqsqssssssssSSsssss",
+     "qqqqqqqqqqsssssssssssscc",
+     "qQqqQqqQqqssssGGGssssccc",
+     "qQqqQqqQqqsssGGGGGssssss",
+     "qqqqqqqqqqssGGsbsGGsssss",
+     "qQqqQqqQqqsssssbssssssss",
+     "qqqqqqqqqqsssssbssssssss",
+     "qqqqkkqqqqsssssbssssssss",
+     "qqqqkkqqqqssssbsssssssss",
+     "aaaaaaaaaaaaaabaaaaaaaaa",
+     "aaaaaaaaaaaaaabaaaaaaaaa",
+     "yyyyyyyyyyyyyybyyyyyyyyy",
+     "yyyyyyyyyyyyyyyyyyRRRRyy",
+     "yyyyyyyyyyyyyyyyyyRwRwyy",
+     "yyyyyyyyyyyyyyyyyyRRRRyy",
+     "yyyyyyyyyyyyyyyyyyyyyyyy"
+    ]
+   },
+   {
+    "id": "galway-study",
+    "title": "galway",
+    "caption": "back to college: software engineering",
+    "alt": "Pixel art: a rainy window and a laptop showing coloured lines of code on a desk.",
+    "map": [
+     "qqqqqqqqqqqqqqkkkkkkkkqq",
+     "qqqqqqqqqqqqqqkuuuuuukqq",
+     "qqqqqqqqqqqqqqkuauuaukqq",
+     "qqqqqqqqqqqqqqkkkkkkkkqq",
+     "qqqqqqqqqqqqqqkauuauukqq",
+     "qqqkkkkkkkkkkqkuuauuukqq",
+     "qqqkWWWWWWWWkqkkkkkkkkqq",
+     "qqqkWggGgWWWkqqqqqqqqqqq",
+     "qqqkWWRRRRWWkqqqqqqqqqqq",
+     "qqqkWWWlllWWkqqqqqqqqqqq",
+     "qqqkWggWWWWWkqqqqqqqqqqq",
+     "qqqkWWWWWWWWkqqqqqqqqqqq",
+     "qqqkkkkkkkkkkqqqqqqqqqqq",
+     "qqkwwwwwwwwwwkqqqqoooqqq",
+     "qkwqwqwqwqwqwwkqqqomoqqq",
+     "bbbbbbbbbbbbbbbbbbbbbbbb",
+     "DDDDDDDDDDDDDDDDDDDDDDDD",
+     "DDbbbbbbbbbbbbbbbbbbbbDD"
+    ]
+   },
+   {
+    "id": "developer",
+    "title": "first job",
+    "caption": "working as a software developer",
+    "alt": "Pixel art: a monitor with a terminal prompt, a mug of coffee and a potted plant.",
+    "map": [
+     "cccccccccccccccccccccccc",
+     "cccccccccccccccccccccccc",
+     "cckkkkkkkkkkkkkkkccccccc",
+     "cckttttttttttttkkccGcGcc",
+     "cckttttttttttttkkcGGGGGc",
+     "cckklktttttttttkkccGGGcc",
+     "cckttttttttttttkkcccGccc",
+     "cckklllllltttttkkcceeecc",
+     "cckttttttttttttkkcceeecc",
+     "cckklllttttttttkkccceccc",
+     "cckttttttttttttkkccccccc",
+     "cckkkkkkkkkkkkkkkccccccc",
+     "cccccccckkkccccccccccccc",
+     "cccccccckkkcccccucuccccc",
+     "ccccckkkkkkkkccccuuuuccc",
+     "bbbbbbbbbbbbbbbbbuuuubbb",
+     "DDDDDDDDDDDDDDDDDDDDDDDD",
+     "DDbbbbbbbbbbbbbbbbbbbbDD"
+    ]
+   },
+   {
+    "id": "nice",
+    "title": "nice",
+    "caption": "scuba diving on the Riviera",
+    "alt": "Pixel art: a scuba diver with a tank swimming past fish and bubbles above sea grass.",
+    "map": [
+     "aaaaaaaaaaaaaaaaaaaaaaaa",
+     "aaaaaaaaaaaaaaaaafaaaaaa",
+     "aaaaaaaaaaaaaaaafaaaaaaa",
+     "aaaaaaaaaaaaaaaaaafaaaaa",
+     "aaaaaaaaaaaaaaaaafaaaaaa",
+     "aaaeeaaaaaaaaaaaaaaaaaaa",
+     "aaeeeeaaaaaaqqqqaaaaaaaa",
+     "aaaeeaaaaaakkkkkkoowaaaa",
+     "aaaaaaaakkkkkkkkkkooaaaa",
+     "aaaaaakkkaaaaaaaaaaaaaaa",
+     "WWWWWWWWWWWWWWWWWWeeWWWW",
+     "WWWWWWWWWWWWWWWWWeeeeWWW",
+     "WWGWWWWWWWWWWWWWWWeeWWWW",
+     "WWGWWWGWWWWWWWWWWWWWWWWW",
+     "WGGWWGGWWWGWWWWWWWGWWWWW",
+     "WGGWGGGWWGGWWWWWWGGWWGWW",
+     "yyyyyyyyyyyyyyyyyyyyyyyy",
+     "yyyyyyyyyyyyyyyyyyyyyyyy"
+    ]
+   },
+   {
+    "id": "galway-work",
+    "title": "galway",
+    "caption": "HPE: cloud security and identity",
+    "alt": "Pixel art: a server rack with small lights beside a padlock.",
+    "map": [
+     "qqqqqqqqqqqqqqqqqqqqqqqq",
+     "qqkkkkkkkkkkqqqqqqqqqqqq",
+     "qqkQQQQQQQQkqqqqkkkkqqqq",
+     "qqkQgQQQQlQkqqqkkqqkkqqq",
+     "qqkkkkkkkkkkqqqkqqqqkqqq",
+     "qqkQQQQQQQQkqqqkqqqqkqqq",
+     "qqkQgQQQQQQkqqllllllllqq",
+     "qqkkkkkkkkkkqqllllllllqq",
+     "qqkQQQQQQQQkqqlllkklllqq",
+     "qqkQgQQQQlQkqqlllkklllqq",
+     "qqkkkkkkkkkkqqllllkllllq",
+     "qqkQQQQQQQQkqqllllllllqq",
+     "qqkQRQQQQQQkqqqqqqqqqqqq",
+     "qqkkkkkkkkkkqqqqqqqqqqqq",
+     "qqkQQQQQQQQkqqqqqqqqqqqq",
+     "qqkQgQQQQQQkqqqqqqqqqqqq",
+     "qqkkkkkkkkkkqqqqqqqqqqqq",
+     "QQQQQQQQQQQQQQQQQQQQQQQQ"
+    ]
+   },
+   {
+    "id": "dingle",
+    "title": "dingle",
+    "caption": "diving the Atlantic, with a dolphin for company",
+    "alt": "Pixel art: a dolphin leaping out of the sea in front of green hills, and a red and white dive flag on a buoy.",
+    "map": [
+     "ssssssssssssssssssssssss",
+     "sssssssssssssssccccsssss",
+     "ssssssssssssssccccccssss",
+     "ssssssssssssssssssssssss",
+     "ssssssssssssssssssssssss",
+     "sssssssssWssssssssssssss",
+     "ssssssssWWssssssssssgsss",
+     "ssssWWWWWWWWWWsssssgggss",
+     "sssWWfffffffWkWWssgggGgg",
+     "ssWssfffffffsssssgGGGGGg",
+     "sWsWsssssssssssgGGGGGGGG",
+     "aafafaaaaaaaaaaaaaakRRwa",
+     "aaaaaaaaaaaaaaaaaaakRwRa",
+     "aaaaaaaaaaaaaaaaaaakwRRa",
+     "aaaaaaaaaaaaaaaaaaooooaW",
+     "WWWWWWWWWWWWWWWWWWWWWWWW",
+     "WWWWWWWWWWWWWWWWWWWWWWWW",
+     "WWWWWWWWWWWWWWWWWWWWWWWW"
+    ]
+   },
+   {
+    "id": "france",
+    "title": "france",
+    "caption": "sailing round the coast of France",
+    "alt": "Pixel art: a sailing yacht on the sea beside a red and white striped lighthouse.",
+    "map": [
+     "ssssssssssssssssssssssss",
+     "sssssssssksssssssssRRsss",
+     "sssssssswkssssssssRRRRss",
+     "ssssssswwksssssssslllsss",
+     "sssssswwwkussssssskRkkss",
+     "ssssswwwwkuussssssRRRsss",
+     "sssswwwwwkuuussssswwwsss",
+     "ssswwwwwwkuuuussssRRRsss",
+     "sswwwwwwwkuuuuussswwwsss",
+     "swwwwwwwwkuuuuuusRRRRRss",
+     "ssssssssskssssssswwwwwss",
+     "ssRRRRRRRRRRRRRssqqqqqqq",
+     "aaaRRRRRRRRRRRaaqqQqqqQq",
+     "aaaawwwwwwwwwaaqqqqqQqqq",
+     "aafaaaaaaaaaaafaaaaaaaaa",
+     "aaaaaaaaaaaaaaaaaaaaaaaa",
+     "WWWWWWWWWWWWWWWWWWWWWWWW",
+     "WWWWWWWWWWWWWWWWWWWWWWWW"
+    ]
+   },
+   {
+    "id": "marine",
+    "title": "marine biology",
+    "caption": "studying the sea itself",
+    "alt": "Pixel art: a jellyfish, a starfish on the sand and a magnifying glass.",
+    "map": [
+     "aaaaaaaaaaaaaaaaaaaaaaaa",
+     "aaaaapppppaaaaaaaaaaaaaa",
+     "aaaapppppppaaaaaaaaaaaaa",
+     "aaapppppppppaaaaaaaaaaaa",
+     "aaapRpRpRpRpaaaaakkkkaaa",
+     "aaaapapapapaaaaakfffkaaa",
+     "aaaapapapapaaaakfffffkaa",
+     "aaaaapapapaaaaakfffffkaa",
+     "aaaaapaaapaaaaakfffffkaa",
+     "aaaaaaaaaaaaaaaakfffkaaa",
+     "WWWWWWWWWWWWWWWWWkkkkWWW",
+     "WWWWWWWWWWWWWWWWDWWWWWWW",
+     "WWWWWWWWWWWWWWWDWWWWWWWW",
+     "WWWWWWWWWWWWWWDWWWWWWWWW",
+     "yyyyyyeyyyyyyDyyyyyyyyyy",
+     "yyyyyeeeyyyyyyyyyyyyyyyy",
+     "yyyeeeeeeeyyyyyyyyyyyyyy",
+     "yyyyyeyeyyyyyyyyyyyyyyyy"
+    ]
+   }
+  ]
+ },
+ "tools": {
+  "fu": {
+   "help": [
+    "usage: fu [-h] [--version] [--install-skill]",
+    "          {add,ls,list,show,edit,touch,done,reopen,rm,delete,resume,job,sessions,tree,skill,path,tui} ...",
+    "",
+    "Follow-up board for parked work. Run with no arguments for the TUI.",
+    "",
+    "positional arguments:",
+    "  {add,ls,list,show,edit,touch,done,reopen,rm,delete,resume,job,sessions,tree,skill,path,tui}",
+    "    add                 park a follow-up",
+    "    ls (list)           list follow-ups",
+    "    show                show one follow-up",
+    "    edit                change fields",
+    "    touch               set last worked to today",
+    "    done                mark done",
+    "    reopen              move back to todo",
+    "    rm (delete)         delete",
+    "    resume              restart the saved session",
+    "    job                 manage jobs (epic, story, bug, spike, task, or",
+    "                        your own types)",
+    "    sessions            list agent sessions that have follow-ups",
+    "    tree                print jobs > sessions > follow-ups, and loose",
+    "                        sessions > follow-ups",
+    "    skill               install the follow-ups skill for Claude Code /",
+    "                        Copilot CLI",
+    "    path                show data and config locations",
+    "    tui                 open the board (default)",
+    "",
+    "options:",
+    "  -h, --help            show this help message and exit",
+    "  --version             show program's version number and exit",
+    "  --install-skill       give Claude Code and Copilot CLI the follow-",
+    "                        ups skill (same as `fu skill install`)"
+   ],
+   "complete": [
+    "--help",
+    "--version",
+    "add",
+    "delete",
+    "done",
+    "edit",
+    "job",
+    "list",
+    "ls",
+    "path",
+    "reopen",
+    "resume",
+    "rm",
+    "sessions",
+    "show",
+    "skill",
+    "touch",
+    "tree",
+    "tui"
+   ],
+   "unknown": "fu {sub}: this demo board is read-only; try fu --help, fu ls or fu tree",
+   "subs": {
+    "": [
+     [
+      [
+       "dim",
+       "follow-ups"
+      ]
+     ],
+     [
+      [
+       "dim",
+       " 1 Jobs "
+      ],
+      " ",
+      [
+       "sel",
+       " 2 Follow-ups "
+      ]
+     ],
+     [
+      "1 doing · 2 todo · 1 done"
+     ],
+     "",
+     [
+      [
+       "sel",
+       "#4 ○ todo  try a pixel scene per season"
+      ]
+     ],
+     [
+      "#3 ",
+      [
+       "amber",
+       "○ todo"
+      ],
+      "  pin node version in CI",
+      [
+       "dim",
+       "  [↯ build]"
+      ]
+     ],
+     [
+      "#2 ",
+      [
+       "blue",
+       "◐ doing"
+      ],
+      "  write the reef survey note",
+      [
+       "dim",
+       "  [❖ site polish]"
+      ]
+     ],
+     [
+      "#1 ",
+      [
+       "green",
+       "● done"
+      ],
+      "  lighter grid on the notes page",
+      [
+       "dim",
+       "  [❖ site polish]"
+      ]
+     ],
+     "",
+     [
+      [
+       "dim",
+       "1 Jobs  2 Follow-ups  a Add  R Session  e Edit  s Status  d Done  t Worked today  y Copy restart  x Delete  f Filter  ^p palette"
+      ]
+     ],
+     [
+      [
+       "dim",
+       "(the board is a TUI: here is its last screen; the demo above plays it)"
+      ]
+     ]
+    ],
+    "tui": [
+     [
+      [
+       "dim",
+       "follow-ups"
+      ]
+     ],
+     [
+      [
+       "dim",
+       " 1 Jobs "
+      ],
+      " ",
+      [
+       "sel",
+       " 2 Follow-ups "
+      ]
+     ],
+     [
+      "1 doing · 2 todo · 1 done"
+     ],
+     "",
+     [
+      [
+       "sel",
+       "#4 ○ todo  try a pixel scene per season"
+      ]
+     ],
+     [
+      "#3 ",
+      [
+       "amber",
+       "○ todo"
+      ],
+      "  pin node version in CI",
+      [
+       "dim",
+       "  [↯ build]"
+      ]
+     ],
+     [
+      "#2 ",
+      [
+       "blue",
+       "◐ doing"
+      ],
+      "  write the reef survey note",
+      [
+       "dim",
+       "  [❖ site polish]"
+      ]
+     ],
+     [
+      "#1 ",
+      [
+       "green",
+       "● done"
+      ],
+      "  lighter grid on the notes page",
+      [
+       "dim",
+       "  [❖ site polish]"
+      ]
+     ],
+     "",
+     [
+      [
+       "dim",
+       "1 Jobs  2 Follow-ups  a Add  R Session  e Edit  s Status  d Done  t Worked today  y Copy restart  x Delete  f Filter  ^p palette"
+      ]
+     ],
+     [
+      [
+       "dim",
+       "(the board is a TUI: here is its last screen; the demo above plays it)"
+      ]
+     ]
+    ],
+    "--version": [
+     "fu 0.1.1"
+    ],
+    "add --help": [
+     "usage: fu add [-h] [--why WHY] [--job JOB] [--no-job] [--kind KIND]",
+     "              [--artifact PATH] [--label LABEL]",
+     "              [--agent {claude,copilot}] [--session-id SESSION_ID]",
+     "              [--cwd CWD] [--status {todo,doing,done}] [--note NOTE]",
+     "              [--json]",
+     "              summary [summary ...]",
+     "",
+     "positional arguments:",
+     "  summary               one-line topic",
+     "",
+     "options:",
+     "  -h, --help            show this help message and exit",
+     "  --why WHY             why you started it / where you left off",
+     "  --job JOB             job name or id to file it under (a new name",
+     "                        creates the job); default: this session's job",
+     "  --no-job              it's unrelated to the job this session is on",
+     "  --kind KIND           type for a newly created job (default story)",
+     "  --artifact PATH       a file or folder worth keeping from this work",
+     "                        (runbook, explainer, skill, repo); repeatable",
+     "  --label LABEL         name for the one --artifact given",
+     "  --agent {claude,copilot}",
+     "                        default: detected from the environment",
+     "  --session-id SESSION_ID",
+     "                        default: detected for the chosen agent",
+     "  --cwd CWD             default: current folder",
+     "  --status {todo,doing,done}",
+     "  --note NOTE",
+     "  --json"
+    ],
+    "ls --help": [
+     "usage: fu ls [-h] [--all] [--status {todo,doing,done}] [--job JOB]",
+     "             [--session SESSION] [--agent {claude,copilot}]",
+     "             [--search SEARCH] [--idle IDLE] [--recent RECENT]",
+     "             [--json]",
+     "",
+     "options:",
+     "  -h, --help            show this help message and exit",
+     "  --all                 include done (they are kept until deleted)",
+     "  --status {todo,doing,done}",
+     "  --job JOB             job name/id, or 'none'",
+     "  --session SESSION     session id fragment, or 'none'",
+     "  --agent {claude,copilot}",
+     "  --search SEARCH       text in summary, why or notes",
+     "  --idle IDLE           not worked on for at least N days",
+     "  --recent RECENT       worked on within the last N days",
+     "  --json"
+    ],
+    "show --help": [
+     "usage: fu show [-h] [--json] id",
+     "",
+     "positional arguments:",
+     "  id",
+     "",
+     "options:",
+     "  -h, --help  show this help message and exit",
+     "  --json"
+    ],
+    "done --help": [
+     "usage: fu done [-h] id",
+     "",
+     "positional arguments:",
+     "  id",
+     "",
+     "options:",
+     "  -h, --help  show this help message and exit"
+    ],
+    "tree --help": [
+     "usage: fu tree [-h] [--all]",
+     "",
+     "options:",
+     "  -h, --help  show this help message and exit",
+     "  --all"
+    ],
+    "resume --help": [
+     "usage: fu resume [-h] [--print] id",
+     "",
+     "positional arguments:",
+     "  id",
+     "",
+     "options:",
+     "  -h, --help  show this help message and exit",
+     "  --print     print the command instead of running it"
+    ],
+    "edit --help": [
+     "usage: fu edit [-h] [--summary SUMMARY] [--why WHY]",
+     "               [--status {todo,doing,done}] [--job JOB] [--kind KIND]",
+     "               [--agent {claude,copilot}] [--session-id SESSION_ID]",
+     "               [--cwd CWD] [--note NOTE] [--artifact PATH]",
+     "               [--label LABEL] [--dismiss-artifact PATH]",
+     "               id",
+     "",
+     "positional arguments:",
+     "  id",
+     "",
+     "options:",
+     "  -h, --help            show this help message and exit",
+     "  --summary SUMMARY",
+     "  --why WHY",
+     "  --status {todo,doing,done}",
+     "  --job JOB             job name/id to file it under, or 'none'",
+     "  --kind KIND           type if --job creates a new job",
+     "  --agent {claude,copilot}",
+     "  --session-id SESSION_ID",
+     "  --cwd CWD",
+     "  --note NOTE",
+     "  --artifact PATH       a file or folder worth keeping from this work",
+     "                        (runbook, explainer, skill, repo); repeatable",
+     "  --label LABEL         name for the one --artifact given",
+     "  --dismiss-artifact PATH",
+     "                        hide a wrongly detected artifact for good"
+    ],
+    "job --help": [
+     "usage: fu job [-h] {add,ls,list,edit,rm,delete} ...",
+     "",
+     "positional arguments:",
+     "  {add,ls,list,edit,rm,delete}",
+     "    add                 create a job",
+     "    ls (list)           list jobs with counts",
+     "    edit                rename or change a job",
+     "    rm (delete)         delete a job (its tasks are kept, unassigned)",
+     "",
+     "options:",
+     "  -h, --help            show this help message and exit"
+    ],
+    "path --help": [
+     "usage: fu path [-h]",
+     "",
+     "options:",
+     "  -h, --help  show this help message and exit"
+    ],
+    "list --help": [
+     "usage: fu ls [-h] [--all] [--status {todo,doing,done}] [--job JOB]",
+     "             [--session SESSION] [--agent {claude,copilot}]",
+     "             [--search SEARCH] [--idle IDLE] [--recent RECENT]",
+     "             [--json]",
+     "",
+     "options:",
+     "  -h, --help            show this help message and exit",
+     "  --all                 include done (they are kept until deleted)",
+     "  --status {todo,doing,done}",
+     "  --job JOB             job name/id, or 'none'",
+     "  --session SESSION     session id fragment, or 'none'",
+     "  --agent {claude,copilot}",
+     "  --search SEARCH       text in summary, why or notes",
+     "  --idle IDLE           not worked on for at least N days",
+     "  --recent RECENT       worked on within the last N days",
+     "  --json"
+    ],
+    "ls": [
+     [
+      [
+       "dim",
+       " ID  STATUS  JOB                 LAST WORKED          SUMMARY"
+      ]
+     ],
+     [
+      "  1  ",
+      [
+       "blue",
+       "todo"
+      ],
+      "    build               2026-11-27 (today)   pin node version in CI"
+     ],
+     [
+      "  3  ",
+      [
+       "blue",
+       "todo"
+      ],
+      "    site polish         2026-11-27 (today)   lighter grid on notes"
+     ],
+     [
+      "  2  ",
+      [
+       "amber",
+       "doing"
+      ],
+      "   site polish         2026-11-27 (today)   write the reef survey note"
+     ]
+    ],
+    "list": [
+     [
+      [
+       "dim",
+       " ID  STATUS  JOB                 LAST WORKED          SUMMARY"
+      ]
+     ],
+     [
+      "  1  ",
+      [
+       "blue",
+       "todo"
+      ],
+      "    build               2026-11-27 (today)   pin node version in CI"
+     ],
+     [
+      "  3  ",
+      [
+       "blue",
+       "todo"
+      ],
+      "    site polish         2026-11-27 (today)   lighter grid on notes"
+     ],
+     [
+      "  2  ",
+      [
+       "amber",
+       "doing"
+      ],
+      "   site polish         2026-11-27 (today)   write the reef survey note"
+     ]
+    ],
+    "ls --all": [
+     [
+      [
+       "dim",
+       " ID  STATUS  JOB                 LAST WORKED          SUMMARY"
+      ]
+     ],
+     [
+      "  3  ",
+      [
+       "blue",
+       "todo"
+      ],
+      "    site polish         2026-11-27 (today)   lighter grid on notes"
+     ],
+     [
+      "  2  ",
+      [
+       "amber",
+       "doing"
+      ],
+      "   site polish         2026-11-27 (today)   write the reef survey note"
+     ],
+     [
+      "  1  ",
+      [
+       "green",
+       "done"
+      ],
+      "    build               2026-11-27 (today)   pin node version in CI"
+     ]
+    ],
+    "list --all": [
+     [
+      [
+       "dim",
+       " ID  STATUS  JOB                 LAST WORKED          SUMMARY"
+      ]
+     ],
+     [
+      "  3  ",
+      [
+       "blue",
+       "todo"
+      ],
+      "    site polish         2026-11-27 (today)   lighter grid on notes"
+     ],
+     [
+      "  2  ",
+      [
+       "amber",
+       "doing"
+      ],
+      "   site polish         2026-11-27 (today)   write the reef survey note"
+     ],
+     [
+      "  1  ",
+      [
+       "green",
+       "done"
+      ],
+      "    build               2026-11-27 (today)   pin node version in CI"
+     ]
+    ],
+    "tree": [
+     [
+      [
+       "bold",
+       "Jobs"
+      ]
+     ],
+     [
+      "  ❖ site polish",
+      [
+       "dim",
+       "  [story]"
+      ]
+     ],
+     [
+      "    #3 ",
+      [
+       "blue",
+       "todo"
+      ],
+      "  lighter grid on notes"
+     ],
+     [
+      "    #2 ",
+      [
+       "amber",
+       "doing"
+      ],
+      " write the reef survey note"
+     ],
+     [
+      "  ↯ build",
+      [
+       "dim",
+       "  [spike]"
+      ]
+     ],
+     [
+      "    #1 ",
+      [
+       "blue",
+       "todo"
+      ],
+      "  pin node version in CI"
+     ],
+     [
+      [
+       "bold",
+       "Sessions"
+      ]
+     ],
+     "  copilot b7c1d2 · site",
+     [
+      "    #1 ",
+      [
+       "blue",
+       "todo"
+      ],
+      "  pin node version in CI  [build]"
+     ],
+     "  claude 4f2a9c · site",
+     [
+      "    #3 ",
+      [
+       "blue",
+       "todo"
+      ],
+      "  lighter grid on notes  [site polish]"
+     ],
+     [
+      "    #2 ",
+      [
+       "amber",
+       "doing"
+      ],
+      " write the reef survey note  [site polish]"
+     ]
+    ],
+    "show 3": [
+     "id           3",
+     "summary      lighter grid on notes",
+     "why          minor lines too dark at 390px",
+     "status       todo",
+     "job          site polish",
+     "added        2026-11-27",
+     "last_worked  2026-11-27",
+     "agent        claude",
+     "session_id   4f2a9c",
+     "session_title -",
+     "cwd          ~/code/site",
+     "notes        -",
+     "resume       cd ~/code/site && claude --resume 4f2a9c",
+     "artifacts    -"
+    ],
+    "show": [
+     "usage: fu show [-h] [--json] id",
+     "fu show: error: the following arguments are required: id"
+    ],
+    "done 1": [
+     [
+      [
+       "green",
+       "#1 done"
+      ],
+      " (kept on the board until you delete it; `fu ls --all` shows it)"
+     ]
+    ],
+    "done": [
+     "usage: fu done [-h] id",
+     "fu done: error: the following arguments are required: id"
+    ],
+    "path": [
+     "data    ~/development/follow-ups",
+     "config  ~/.config/jq-tools/follow-ups/config.yaml"
+    ],
+    "add lighter grid on notes --job site polish": [
+     [
+      [
+       "green",
+       "added #3: "
+      ],
+      "lighter grid on notes  ",
+      [
+       "dim",
+       "[job: site polish]"
+      ]
+     ],
+     [
+      [
+       "dim",
+       "restart: cd ~/code/site && claude --resume 4f2a9c"
+      ]
+     ]
+    ],
+    "add": [
+     "usage: fu add [-h] [--why WHY] [--job JOB] ... summary [summary ...]",
+     [
+      [
+       "dim",
+       "this demo board is read-only; the demo above adds #3"
+      ]
+     ]
+    ]
+   },
+   "frames": [
+    {
+     "title": "follow-ups",
+     "tabs": [
+      {
+       "label": "1 Jobs",
+       "on": false
+      },
+      {
+       "label": "2 Follow-ups",
+       "on": true
+      }
+     ],
+     "bar": [
+      "1 doing · 3 todo · 0 done"
+     ],
+     "columns": [
+      {
+       "name": "ID",
+       "width": "3ch"
+      },
+      {
+       "name": "Status ▲",
+       "width": "9ch"
+      },
+      {
+       "name": "Job",
+       "width": "14ch"
+      },
+      {
+       "name": "Summary",
+       "width": "minmax(12ch, 1fr)",
+       "own": true
+      },
+      {
+       "name": "Added",
+       "width": "10ch",
+       "hide": "medium"
+      },
+      {
+       "name": "Last worked",
+       "width": "18ch",
+       "hide": "medium"
+      }
+     ],
+     "rows": [
+      {
+       "cells": [
+        [
+         [
+          "dim",
+          "4"
+         ]
+        ],
+        [
+         [
+          "amber",
+          "○ todo"
+         ]
+        ],
+        [
+         [
+          "dim",
+          "-"
+         ]
+        ],
+        "try a pixel scene per season",
+        [
+         [
+          "dim",
+          "2026-11-19"
+         ]
+        ],
+        [
+         [
+          "red",
+          "2026-11-19  8d ago"
+         ]
+        ]
+       ],
+       "selected": true
+      },
+      {
+       "cells": [
+        [
+         [
+          "dim",
+          "3"
+         ]
+        ],
+        [
+         [
+          "amber",
+          "○ todo"
+         ]
+        ],
+        "↯ build",
+        "pin node version in CI",
+        [
+         [
+          "dim",
+          "2026-11-18"
+         ]
+        ],
+        [
+         [
+          "amber",
+          "2026-11-21  6d ago"
+         ]
+        ]
+       ],
+       "selected": false
+      },
+      {
+       "cells": [
+        [
+         [
+          "dim",
+          "1"
+         ]
+        ],
+        [
+         [
+          "amber",
+          "○ todo"
+         ]
+        ],
+        "❖ site polish",
+        "lighter grid on the notes page",
+        [
+         [
+          "dim",
+          "2026-11-24"
+         ]
+        ],
+        [
+         [
+          "green",
+          "2026-11-27  today"
+         ]
+        ]
+       ],
+       "selected": false
+      },
+      {
+       "cells": [
+        [
+         [
+          "dim",
+          "2"
+         ]
+        ],
+        [
+         [
+          "blue",
+          "◐ doing"
+         ]
+        ],
+        "❖ site polish",
+        "write the reef survey note",
+        [
+         [
+          "dim",
+          "2026-11-20"
+         ]
+        ],
+        [
+         [
+          "green",
+          "2026-11-25  2d ago"
+         ]
+        ]
+       ],
+       "selected": false
+      }
+     ],
+     "keys": [
+      [
+       "1",
+       "Jobs"
+      ],
+      [
+       "2",
+       "Follow-ups"
+      ],
+      [
+       "a",
+       "Add"
+      ],
+      [
+       "R",
+       "Session"
+      ],
+      [
+       "e",
+       "Edit"
+      ],
+      [
+       "s",
+       "Status"
+      ],
+      [
+       "d",
+       "Done"
+      ],
+      [
+       "t",
+       "Worked today"
+      ],
+      [
+       "y",
+       "Copy restart"
+      ],
+      [
+       "x",
+       "Delete"
+      ],
+      [
+       "f",
+       "Filter"
+      ],
+      [
+       "^p",
+       "palette"
+      ]
+     ],
+     "status": "fu   the board, panel hidden (>)"
+    },
+    {
+     "title": "follow-ups",
+     "tabs": [
+      {
+       "label": "1 Jobs",
+       "on": false
+      },
+      {
+       "label": "2 Follow-ups",
+       "on": true
+      }
+     ],
+     "bar": [
+      "1 doing · 3 todo · 0 done"
+     ],
+     "columns": [
+      {
+       "name": "ID",
+       "width": "3ch"
+      },
+      {
+       "name": "Status ▲",
+       "width": "9ch"
+      },
+      {
+       "name": "Job",
+       "width": "14ch"
+      },
+      {
+       "name": "Summary",
+       "width": "minmax(12ch, 1fr)",
+       "own": true
+      },
+      {
+       "name": "Added",
+       "width": "10ch",
+       "hide": "medium"
+      },
+      {
+       "name": "Last worked",
+       "width": "18ch",
+       "hide": "medium"
+      }
+     ],
+     "rows": [
+      {
+       "cells": [
+        [
+         [
+          "dim",
+          "4"
+         ]
+        ],
+        [
+         [
+          "amber",
+          "○ todo"
+         ]
+        ],
+        [
+         [
+          "dim",
+          "-"
+         ]
+        ],
+        "try a pixel scene per season",
+        [
+         [
+          "dim",
+          "2026-11-19"
+         ]
+        ],
+        [
+         [
+          "red",
+          "2026-11-19  8d ago"
+         ]
+        ]
+       ],
+       "selected": false
+      },
+      {
+       "cells": [
+        [
+         [
+          "dim",
+          "3"
+         ]
+        ],
+        [
+         [
+          "amber",
+          "○ todo"
+         ]
+        ],
+        "↯ build",
+        "pin node version in CI",
+        [
+         [
+          "dim",
+          "2026-11-18"
+         ]
+        ],
+        [
+         [
+          "amber",
+          "2026-11-21  6d ago"
+         ]
+        ]
+       ],
+       "selected": true
+      },
+      {
+       "cells": [
+        [
+         [
+          "dim",
+          "1"
+         ]
+        ],
+        [
+         [
+          "amber",
+          "○ todo"
+         ]
+        ],
+        "❖ site polish",
+        "lighter grid on the notes page",
+        [
+         [
+          "dim",
+          "2026-11-24"
+         ]
+        ],
+        [
+         [
+          "green",
+          "2026-11-27  today"
+         ]
+        ]
+       ],
+       "selected": false
+      },
+      {
+       "cells": [
+        [
+         [
+          "dim",
+          "2"
+         ]
+        ],
+        [
+         [
+          "blue",
+          "◐ doing"
+         ]
+        ],
+        "❖ site polish",
+        "write the reef survey note",
+        [
+         [
+          "dim",
+          "2026-11-20"
+         ]
+        ],
+        [
+         [
+          "green",
+          "2026-11-25  2d ago"
+         ]
+        ]
+       ],
+       "selected": false
+      }
+     ],
+     "keys": [
+      [
+       "1",
+       "Jobs"
+      ],
+      [
+       "2",
+       "Follow-ups"
+      ],
+      [
+       "a",
+       "Add"
+      ],
+      [
+       "R",
+       "Session"
+      ],
+      [
+       "e",
+       "Edit"
+      ],
+      [
+       "s",
+       "Status"
+      ],
+      [
+       "d",
+       "Done"
+      ],
+      [
+       "t",
+       "Worked today"
+      ],
+      [
+       "y",
+       "Copy restart"
+      ],
+      [
+       "x",
+       "Delete"
+      ],
+      [
+       "f",
+       "Filter"
+      ],
+      [
+       "^p",
+       "palette"
+      ]
+     ],
+     "status": "↓    next row"
+    },
+    {
+     "title": "follow-ups",
+     "tabs": [
+      {
+       "label": "1 Jobs",
+       "on": false
+      },
+      {
+       "label": "2 Follow-ups",
+       "on": true
+      }
+     ],
+     "bar": [
+      "1 doing · 3 todo · 0 done"
+     ],
+     "columns": [
+      {
+       "name": "ID",
+       "width": "3ch"
+      },
+      {
+       "name": "Status ▲",
+       "width": "9ch"
+      },
+      {
+       "name": "Job",
+       "width": "14ch"
+      },
+      {
+       "name": "Summary",
+       "width": "minmax(12ch, 1fr)",
+       "own": true
+      },
+      {
+       "name": "Added",
+       "width": "10ch",
+       "hide": "medium"
+      },
+      {
+       "name": "Last worked",
+       "width": "18ch",
+       "hide": "medium"
+      }
+     ],
+     "rows": [
+      {
+       "cells": [
+        [
+         [
+          "dim",
+          "4"
+         ]
+        ],
+        [
+         [
+          "amber",
+          "○ todo"
+         ]
+        ],
+        [
+         [
+          "dim",
+          "-"
+         ]
+        ],
+        "try a pixel scene per season",
+        [
+         [
+          "dim",
+          "2026-11-19"
+         ]
+        ],
+        [
+         [
+          "red",
+          "2026-11-19  8d ago"
+         ]
+        ]
+       ],
+       "selected": false
+      },
+      {
+       "cells": [
+        [
+         [
+          "dim",
+          "3"
+         ]
+        ],
+        [
+         [
+          "amber",
+          "○ todo"
+         ]
+        ],
+        "↯ build",
+        "pin node version in CI",
+        [
+         [
+          "dim",
+          "2026-11-18"
+         ]
+        ],
+        [
+         [
+          "amber",
+          "2026-11-21  6d ago"
+         ]
+        ]
+       ],
+       "selected": false
+      },
+      {
+       "cells": [
+        [
+         [
+          "dim",
+          "1"
+         ]
+        ],
+        [
+         [
+          "amber",
+          "○ todo"
+         ]
+        ],
+        "❖ site polish",
+        "lighter grid on the notes page",
+        [
+         [
+          "dim",
+          "2026-11-24"
+         ]
+        ],
+        [
+         [
+          "green",
+          "2026-11-27  today"
+         ]
+        ]
+       ],
+       "selected": true
+      },
+      {
+       "cells": [
+        [
+         [
+          "dim",
+          "2"
+         ]
+        ],
+        [
+         [
+          "blue",
+          "◐ doing"
+         ]
+        ],
+        "❖ site polish",
+        "write the reef survey note",
+        [
+         [
+          "dim",
+          "2026-11-20"
+         ]
+        ],
+        [
+         [
+          "green",
+          "2026-11-25  2d ago"
+         ]
+        ]
+       ],
+       "selected": false
+      }
+     ],
+     "keys": [
+      [
+       "1",
+       "Jobs"
+      ],
+      [
+       "2",
+       "Follow-ups"
+      ],
+      [
+       "a",
+       "Add"
+      ],
+      [
+       "R",
+       "Session"
+      ],
+      [
+       "e",
+       "Edit"
+      ],
+      [
+       "s",
+       "Status"
+      ],
+      [
+       "d",
+       "Done"
+      ],
+      [
+       "t",
+       "Worked today"
+      ],
+      [
+       "y",
+       "Copy restart"
+      ],
+      [
+       "x",
+       "Delete"
+      ],
+      [
+       "f",
+       "Filter"
+      ],
+      [
+       "^p",
+       "palette"
+      ]
+     ],
+     "status": "↓    next row"
+    },
+    {
+     "title": "follow-ups",
+     "tabs": [
+      {
+       "label": "1 Jobs",
+       "on": false
+      },
+      {
+       "label": "2 Follow-ups",
+       "on": true
+      }
+     ],
+     "bar": [
+      "2 doing · 2 todo · 0 done"
+     ],
+     "columns": [
+      {
+       "name": "ID",
+       "width": "3ch"
+      },
+      {
+       "name": "Status ▲",
+       "width": "9ch"
+      },
+      {
+       "name": "Job",
+       "width": "14ch"
+      },
+      {
+       "name": "Summary",
+       "width": "minmax(12ch, 1fr)",
+       "own": true
+      },
+      {
+       "name": "Added",
+       "width": "10ch",
+       "hide": "medium"
+      },
+      {
+       "name": "Last worked",
+       "width": "18ch",
+       "hide": "medium"
+      }
+     ],
+     "rows": [
+      {
+       "cells": [
+        [
+         [
+          "dim",
+          "4"
+         ]
+        ],
+        [
+         [
+          "amber",
+          "○ todo"
+         ]
+        ],
+        [
+         [
+          "dim",
+          "-"
+         ]
+        ],
+        "try a pixel scene per season",
+        [
+         [
+          "dim",
+          "2026-11-19"
+         ]
+        ],
+        [
+         [
+          "red",
+          "2026-11-19  8d ago"
+         ]
+        ]
+       ],
+       "selected": false
+      },
+      {
+       "cells": [
+        [
+         [
+          "dim",
+          "3"
+         ]
+        ],
+        [
+         [
+          "amber",
+          "○ todo"
+         ]
+        ],
+        "↯ build",
+        "pin node version in CI",
+        [
+         [
+          "dim",
+          "2026-11-18"
+         ]
+        ],
+        [
+         [
+          "amber",
+          "2026-11-21  6d ago"
+         ]
+        ]
+       ],
+       "selected": false
+      },
+      {
+       "cells": [
+        [
+         [
+          "dim",
+          "2"
+         ]
+        ],
+        [
+         [
+          "blue",
+          "◐ doing"
+         ]
+        ],
+        "❖ site polish",
+        "write the reef survey note",
+        [
+         [
+          "dim",
+          "2026-11-20"
+         ]
+        ],
+        [
+         [
+          "green",
+          "2026-11-25  2d ago"
+         ]
+        ]
+       ],
+       "selected": false
+      },
+      {
+       "cells": [
+        [
+         [
+          "dim",
+          "1"
+         ]
+        ],
+        [
+         [
+          "blue",
+          "◐ doing"
+         ]
+        ],
+        "❖ site polish",
+        "lighter grid on the notes page",
+        [
+         [
+          "dim",
+          "2026-11-24"
+         ]
+        ],
+        [
+         [
+          "green",
+          "2026-11-27  today"
+         ]
+        ]
+       ],
+       "selected": true
+      }
+     ],
+     "keys": [
+      [
+       "1",
+       "Jobs"
+      ],
+      [
+       "2",
+       "Follow-ups"
+      ],
+      [
+       "a",
+       "Add"
+      ],
+      [
+       "R",
+       "Session"
+      ],
+      [
+       "e",
+       "Edit"
+      ],
+      [
+       "s",
+       "Status"
+      ],
+      [
+       "d",
+       "Done"
+      ],
+      [
+       "t",
+       "Worked today"
+      ],
+      [
+       "y",
+       "Copy restart"
+      ],
+      [
+       "x",
+       "Delete"
+      ],
+      [
+       "f",
+       "Filter"
+      ],
+      [
+       "^p",
+       "palette"
+      ]
+     ],
+     "status": "s    status: todo → doing"
+    },
+    {
+     "title": "follow-ups",
+     "tabs": [
+      {
+       "label": "1 Jobs",
+       "on": false
+      },
+      {
+       "label": "2 Follow-ups",
+       "on": true
+      }
+     ],
+     "bar": [
+      "1 doing · 2 todo · 1 done",
+      [
+       "dim",
+       "  (done hidden: . to show)"
+      ]
+     ],
+     "columns": [
+      {
+       "name": "ID",
+       "width": "3ch"
+      },
+      {
+       "name": "Status ▲",
+       "width": "9ch"
+      },
+      {
+       "name": "Job",
+       "width": "14ch"
+      },
+      {
+       "name": "Summary",
+       "width": "minmax(12ch, 1fr)",
+       "own": true
+      },
+      {
+       "name": "Added",
+       "width": "10ch",
+       "hide": "medium"
+      },
+      {
+       "name": "Last worked",
+       "width": "18ch",
+       "hide": "medium"
+      }
+     ],
+     "rows": [
+      {
+       "cells": [
+        [
+         [
+          "dim",
+          "4"
+         ]
+        ],
+        [
+         [
+          "amber",
+          "○ todo"
+         ]
+        ],
+        [
+         [
+          "dim",
+          "-"
+         ]
+        ],
+        "try a pixel scene per season",
+        [
+         [
+          "dim",
+          "2026-11-19"
+         ]
+        ],
+        [
+         [
+          "red",
+          "2026-11-19  8d ago"
+         ]
+        ]
+       ],
+       "selected": true
+      },
+      {
+       "cells": [
+        [
+         [
+          "dim",
+          "3"
+         ]
+        ],
+        [
+         [
+          "amber",
+          "○ todo"
+         ]
+        ],
+        "↯ build",
+        "pin node version in CI",
+        [
+         [
+          "dim",
+          "2026-11-18"
+         ]
+        ],
+        [
+         [
+          "amber",
+          "2026-11-21  6d ago"
+         ]
+        ]
+       ],
+       "selected": false
+      },
+      {
+       "cells": [
+        [
+         [
+          "dim",
+          "2"
+         ]
+        ],
+        [
+         [
+          "blue",
+          "◐ doing"
+         ]
+        ],
+        "❖ site polish",
+        "write the reef survey note",
+        [
+         [
+          "dim",
+          "2026-11-20"
+         ]
+        ],
+        [
+         [
+          "green",
+          "2026-11-25  2d ago"
+         ]
+        ]
+       ],
+       "selected": false
+      }
+     ],
+     "keys": [
+      [
+       "1",
+       "Jobs"
+      ],
+      [
+       "2",
+       "Follow-ups"
+      ],
+      [
+       "a",
+       "Add"
+      ],
+      [
+       "R",
+       "Session"
+      ],
+      [
+       "e",
+       "Edit"
+      ],
+      [
+       "s",
+       "Status"
+      ],
+      [
+       "d",
+       "Done"
+      ],
+      [
+       "t",
+       "Worked today"
+      ],
+      [
+       "y",
+       "Copy restart"
+      ],
+      [
+       "x",
+       "Delete"
+      ],
+      [
+       "f",
+       "Filter"
+      ],
+      [
+       "^p",
+       "palette"
+      ]
+     ],
+     "status": "s    status: doing → done (done rows hide)"
+    },
+    {
+     "title": "follow-ups",
+     "tabs": [
+      {
+       "label": "1 Jobs",
+       "on": false
+      },
+      {
+       "label": "2 Follow-ups",
+       "on": true
+      }
+     ],
+     "bar": [
+      "1 doing · 2 todo · 1 done"
+     ],
+     "columns": [
+      {
+       "name": "ID",
+       "width": "3ch"
+      },
+      {
+       "name": "Status ▲",
+       "width": "9ch"
+      },
+      {
+       "name": "Job",
+       "width": "14ch"
+      },
+      {
+       "name": "Summary",
+       "width": "minmax(12ch, 1fr)",
+       "own": true
+      },
+      {
+       "name": "Added",
+       "width": "10ch",
+       "hide": "medium"
+      },
+      {
+       "name": "Last worked",
+       "width": "18ch",
+       "hide": "medium"
+      }
+     ],
+     "rows": [
+      {
+       "cells": [
+        [
+         [
+          "dim",
+          "4"
+         ]
+        ],
+        [
+         [
+          "amber",
+          "○ todo"
+         ]
+        ],
+        [
+         [
+          "dim",
+          "-"
+         ]
+        ],
+        "try a pixel scene per season",
+        [
+         [
+          "dim",
+          "2026-11-19"
+         ]
+        ],
+        [
+         [
+          "red",
+          "2026-11-19  8d ago"
+         ]
+        ]
+       ],
+       "selected": true
+      },
+      {
+       "cells": [
+        [
+         [
+          "dim",
+          "3"
+         ]
+        ],
+        [
+         [
+          "amber",
+          "○ todo"
+         ]
+        ],
+        "↯ build",
+        "pin node version in CI",
+        [
+         [
+          "dim",
+          "2026-11-18"
+         ]
+        ],
+        [
+         [
+          "amber",
+          "2026-11-21  6d ago"
+         ]
+        ]
+       ],
+       "selected": false
+      },
+      {
+       "cells": [
+        [
+         [
+          "dim",
+          "2"
+         ]
+        ],
+        [
+         [
+          "blue",
+          "◐ doing"
+         ]
+        ],
+        "❖ site polish",
+        "write the reef survey note",
+        [
+         [
+          "dim",
+          "2026-11-20"
+         ]
+        ],
+        [
+         [
+          "green",
+          "2026-11-25  2d ago"
+         ]
+        ]
+       ],
+       "selected": false
+      },
+      {
+       "cells": [
+        [
+         [
+          "dim",
+          "1"
+         ]
+        ],
+        [
+         [
+          "green",
+          "● done"
+         ]
+        ],
+        "❖ site polish",
+        [
+         [
+          "dim",
+          "lighter grid on the notes page"
+         ]
+        ],
+        [
+         [
+          "dim",
+          "2026-11-24"
+         ]
+        ],
+        [
+         [
+          "green",
+          "2026-11-27  today"
+         ]
+        ]
+       ],
+       "selected": false
+      }
+     ],
+     "keys": [
+      [
+       "1",
+       "Jobs"
+      ],
+      [
+       "2",
+       "Follow-ups"
+      ],
+      [
+       "a",
+       "Add"
+      ],
+      [
+       "R",
+       "Session"
+      ],
+      [
+       "e",
+       "Edit"
+      ],
+      [
+       "s",
+       "Status"
+      ],
+      [
+       "d",
+       "Done"
+      ],
+      [
+       "t",
+       "Worked today"
+      ],
+      [
+       "y",
+       "Copy restart"
+      ],
+      [
+       "x",
+       "Delete"
+      ],
+      [
+       "f",
+       "Filter"
+      ],
+      [
+       "^p",
+       "palette"
+      ]
+     ],
+     "status": ".    show done"
+    }
+   ]
+  },
+  "skills": {
+   "help": [
+    "usage: skills [list | <name>]",
+    [
+     [
+      "dim",
+      "lists the agent skills in ~/projects/jq-skills (a mock command for this page)"
+     ]
+    ]
+   ],
+   "complete": [
+    "--help",
+    "list",
+    "jq-privacy-audit",
+    "jq-privacy-sandbox",
+    "jq-privacy-common",
+    "jq-repo-setup",
+    "jq-openssf-passing",
+    "jq-openssf-common"
+   ],
+   "unknown": "skills: no skill called {sub}",
+   "subs": {
+    "": [
+     [
+      [
+       "dim",
+       "SKILL               DOES"
+      ]
+     ],
+     [
+      [
+       "green",
+       "jq-privacy-audit    "
+      ],
+      "where a tool sends your data, with a verdict"
+     ],
+     [
+      [
+       "green",
+       "jq-privacy-sandbox  "
+      ],
+      "run it on planted fake data, watch the wire"
+     ],
+     [
+      [
+       "green",
+       "jq-privacy-common   "
+      ],
+      "shared: privacy.py, policy, report template"
+     ],
+     [
+      [
+       "green",
+       "jq-repo-setup       "
+      ],
+      "set up or harden a repo properly"
+     ],
+     [
+      [
+       "green",
+       "jq-openssf-passing  "
+      ],
+      "the OpenSSF best-practices badge, honestly"
+     ],
+     [
+      [
+       "green",
+       "jq-openssf-common   "
+      ],
+      "shared: live criteria, answers checker"
+     ],
+     [
+      [
+       "dim",
+       "~/projects/jq-skills · npx skills add josh-quinn/jq-skills"
+      ]
+     ]
+    ],
+    "list": [
+     [
+      [
+       "dim",
+       "SKILL               DOES"
+      ]
+     ],
+     [
+      [
+       "green",
+       "jq-privacy-audit    "
+      ],
+      "where a tool sends your data, with a verdict"
+     ],
+     [
+      [
+       "green",
+       "jq-privacy-sandbox  "
+      ],
+      "run it on planted fake data, watch the wire"
+     ],
+     [
+      [
+       "green",
+       "jq-privacy-common   "
+      ],
+      "shared: privacy.py, policy, report template"
+     ],
+     [
+      [
+       "green",
+       "jq-repo-setup       "
+      ],
+      "set up or harden a repo properly"
+     ],
+     [
+      [
+       "green",
+       "jq-openssf-passing  "
+      ],
+      "the OpenSSF best-practices badge, honestly"
+     ],
+     [
+      [
+       "green",
+       "jq-openssf-common   "
+      ],
+      "shared: live criteria, answers checker"
+     ],
+     [
+      [
+       "dim",
+       "~/projects/jq-skills · npx skills add josh-quinn/jq-skills"
+      ]
+     ]
+    ],
+    "jq-privacy-audit": [
+     [
+      [
+       "green",
+       "jq-privacy-audit"
+      ]
+     ],
+     [
+      [
+       "dim",
+       "group: privacy-audit"
+      ]
+     ],
+     "where a tool sends your data, with a verdict",
+     [
+      [
+       "dim",
+       "~/projects/jq-skills/jq-privacy-audit/SKILL.md"
+      ]
+     ]
+    ],
+    "jq-privacy-sandbox": [
+     [
+      [
+       "green",
+       "jq-privacy-sandbox"
+      ]
+     ],
+     [
+      [
+       "dim",
+       "group: privacy-audit"
+      ]
+     ],
+     "run it on planted fake data, watch the wire",
+     [
+      [
+       "dim",
+       "~/projects/jq-skills/jq-privacy-sandbox/SKILL.md"
+      ]
+     ]
+    ],
+    "jq-privacy-common": [
+     [
+      [
+       "green",
+       "jq-privacy-common"
+      ]
+     ],
+     [
+      [
+       "dim",
+       "group: privacy-audit"
+      ]
+     ],
+     "shared: privacy.py, policy, report template",
+     [
+      [
+       "dim",
+       "~/projects/jq-skills/jq-privacy-common/SKILL.md"
+      ]
+     ]
+    ],
+    "jq-repo-setup": [
+     [
+      [
+       "green",
+       "jq-repo-setup"
+      ]
+     ],
+     [
+      [
+       "dim",
+       "group: jq-repo-setup"
+      ]
+     ],
+     "set up or harden a repo properly",
+     [
+      [
+       "dim",
+       "~/projects/jq-skills/jq-repo-setup/SKILL.md"
+      ]
+     ]
+    ],
+    "jq-openssf-passing": [
+     [
+      [
+       "green",
+       "jq-openssf-passing"
+      ]
+     ],
+     [
+      [
+       "dim",
+       "group: openssf-badges"
+      ]
+     ],
+     "the OpenSSF best-practices badge, honestly",
+     [
+      [
+       "dim",
+       "~/projects/jq-skills/jq-openssf-passing/SKILL.md"
+      ]
+     ]
+    ],
+    "jq-openssf-common": [
+     [
+      [
+       "green",
+       "jq-openssf-common"
+      ]
+     ],
+     [
+      [
+       "dim",
+       "group: openssf-badges"
+      ]
+     ],
+     "shared: live criteria, answers checker",
+     [
+      [
+       "dim",
+       "~/projects/jq-skills/jq-openssf-common/SKILL.md"
+      ]
+     ]
+    ]
+   }
+  },
+  "make": {
+   "help": [
+    "usage: make [-C dir] [target ...]",
+    [
+     [
+      "dim",
+      "only jq-skills' link target is canned here"
+     ]
+    ]
+   ],
+   "complete": [
+    "-C"
+   ],
+   "unknown": "make: *** No rule to make target '{sub}'.  Stop.",
+   "subs": {
+    "": [
+     "make: *** No targets specified and no makefile found.  Stop."
+    ],
+    "-C projects/jq-skills link": [
+     [
+      [
+       "green",
+       "linked"
+      ],
+      "   ~/.claude/skills/jq-privacy-audit -> ~/projects/jq-skills/jq-privacy-audit"
+     ],
+     [
+      [
+       "green",
+       "linked"
+      ],
+      "   ~/.claude/skills/jq-privacy-sandbox -> ~/projects/jq-skills/jq-privacy-sandbox"
+     ],
+     [
+      [
+       "green",
+       "linked"
+      ],
+      "   ~/.claude/skills/jq-privacy-common -> ~/projects/jq-skills/jq-privacy-common"
+     ],
+     [
+      [
+       "green",
+       "linked"
+      ],
+      "   ~/.claude/skills/jq-repo-setup -> ~/projects/jq-skills/jq-repo-setup"
+     ],
+     [
+      [
+       "green",
+       "linked"
+      ],
+      "   ~/.claude/skills/jq-openssf-passing -> ~/projects/jq-skills/jq-openssf-passing"
+     ],
+     [
+      [
+       "green",
+       "linked"
+      ],
+      "   ~/.claude/skills/jq-openssf-common -> ~/projects/jq-skills/jq-openssf-common"
+     ],
+     [
+      [
+       "green",
+       "linked"
+      ],
+      "   ~/.copilot/skills/jq-privacy-audit -> ~/projects/jq-skills/jq-privacy-audit"
+     ],
+     [
+      [
+       "green",
+       "linked"
+      ],
+      "   ~/.copilot/skills/jq-privacy-sandbox -> ~/projects/jq-skills/jq-privacy-sandbox"
+     ],
+     [
+      [
+       "dim",
+       "… and the rest into ~/.copilot/skills"
+      ]
+     ]
+    ],
+    "-C ~/projects/jq-skills link": [
+     [
+      [
+       "green",
+       "linked"
+      ],
+      "   ~/.claude/skills/jq-privacy-audit -> ~/projects/jq-skills/jq-privacy-audit"
+     ],
+     [
+      [
+       "green",
+       "linked"
+      ],
+      "   ~/.claude/skills/jq-privacy-sandbox -> ~/projects/jq-skills/jq-privacy-sandbox"
+     ],
+     [
+      [
+       "green",
+       "linked"
+      ],
+      "   ~/.claude/skills/jq-privacy-common -> ~/projects/jq-skills/jq-privacy-common"
+     ],
+     [
+      [
+       "green",
+       "linked"
+      ],
+      "   ~/.claude/skills/jq-repo-setup -> ~/projects/jq-skills/jq-repo-setup"
+     ],
+     [
+      [
+       "green",
+       "linked"
+      ],
+      "   ~/.claude/skills/jq-openssf-passing -> ~/projects/jq-skills/jq-openssf-passing"
+     ],
+     [
+      [
+       "green",
+       "linked"
+      ],
+      "   ~/.claude/skills/jq-openssf-common -> ~/projects/jq-skills/jq-openssf-common"
+     ],
+     [
+      [
+       "green",
+       "linked"
+      ],
+      "   ~/.copilot/skills/jq-privacy-audit -> ~/projects/jq-skills/jq-privacy-audit"
+     ],
+     [
+      [
+       "green",
+       "linked"
+      ],
+      "   ~/.copilot/skills/jq-privacy-sandbox -> ~/projects/jq-skills/jq-privacy-sandbox"
+     ],
+     [
+      [
+       "dim",
+       "… and the rest into ~/.copilot/skills"
+      ]
+     ]
+    ]
+   }
+  },
+  "mini": {
+   "help": [
+    "usage: mini [-h] [-m MODEL] [prompt ...]",
+    "",
+    "Start a throwaway Copilot CLI session in a temp folder.",
+    "Nothing is kept when it exits.",
+    "",
+    "  -m MODEL   model to use (default: the CLI default)",
+    "  -h, --help show this help",
+    [
+     [
+      "dim",
+      "(sample help: mini was not found on this machine)"
+     ]
+    ]
+   ],
+   "complete": [
+    "--help",
+    "-m"
+   ],
+   "unknown": "mini: sessions are off in this demo; try mini --help",
+   "subs": {
+    "": [
+     "usage: mini [-h] [-m MODEL] [prompt ...]",
+     "",
+     "Start a throwaway Copilot CLI session in a temp folder.",
+     "Nothing is kept when it exits.",
+     "",
+     "  -m MODEL   model to use (default: the CLI default)",
+     "  -h, --help show this help",
+     [
+      [
+       "dim",
+       "(sample help: mini was not found on this machine)"
+      ]
+     ]
+    ],
+    "rename these photos by date": [
+     [
+      [
+       "blue",
+       "● "
+      ],
+      "session a91c ",
+      [
+       "dim",
+       "(disposable) /tmp/mini-a91c"
+      ]
+     ],
+     [
+      [
+       "dim",
+       "  › rename these photos by date"
+      ]
+     ],
+     "  renamed 24 files: 2026-08-14_001.jpg …",
+     [
+      [
+       "green",
+       "✓ "
+      ],
+      "session ended · folder removed"
+     ]
+    ]
+   }
+  }
+ },
+ "demos": {
+  "whoami": {
+   "title": "whoami",
+   "label": "Terminal demo: who is Josh",
+   "foot": "whoami · now.txt",
+   "steps": [
+    {
+     "cmd": "whoami"
+    },
+    {
+     "cmd": "cat now.txt"
+    }
+   ]
+  },
+  "journey": {
+   "title": "~/.my-journey.sh",
+   "label": "Terminal demo: the journey so far, as pixel-art scenes",
+   "foot": "10 stops · svg pixels, no images",
+   "steps": [
+    {
+     "cmd": "~/.my-journey.sh"
+    }
+   ]
+  },
+  "fu": {
+   "title": "fu · follow-ups",
+   "label": "Terminal demo: fu, the follow-up board, on the command line",
+   "foot": "fu 0.1.1 · sample items",
+   "steps": [
+    {
+     "cmd": "fu add \"lighter grid on notes\" --job \"site polish\""
+    },
+    {
+     "cmd": "fu tree"
+    }
+   ]
+  },
+  "futui": {
+   "title": "fu · the board",
+   "label": "Terminal demo: fu's text interface, a moving selection and a status change",
+   "foot": "fu (no args) · the TUI, as text frames",
+   "steps": [
+    {
+     "cmd": "fu"
+    }
+   ],
+   "tableFrames": "fu"
+  },
+  "skills": {
+   "title": "jq-skills",
+   "label": "Terminal demo: the agent skills, linked into the agents' folders",
+   "foot": "jq-skills · from its README",
+   "steps": [
+    {
+     "cmd": "skills"
+    },
+    {
+     "cmd": "skills jq-privacy-audit"
+    }
+   ]
+  },
+  "mini": {
+   "title": "mini",
+   "label": "Terminal demo: mini, a disposable Copilot session",
+   "foot": "mini · sample session (help text needs the real one)",
+   "steps": [
+    {
+     "cmd": "mini --help"
+    },
+    {
+     "cmd": "mini \"rename these photos by date\""
+    }
+   ]
+  },
+  "notes": {
+   "title": "~/notes",
+   "label": "Terminal demo: the notes folder",
+   "foot": "three sample drafts",
+   "steps": [
+    {
+     "cmd": "ls notes"
+    },
+    {
+     "cmd": "cat notes/first-sample-note.md"
+    }
+   ]
+  },
+  "try": {
+   "title": "try it yourself",
+   "label": "Terminal: try it yourself",
+   "foot": "canned answers · nothing leaves the page",
+   "steps": [
+    {
+     "cmd": "help"
+    }
+   ]
+  }
+ },
+ "fs": {
+  "about.txt": [
+   "Software engineer in cloud security and identity, and a professional diver and offshore sailor working towards marine science.",
+   [
+    [
+     "dim",
+     "Ireland"
+    ]
+   ]
+  ],
+  "now.txt": [
+   [
+    [
+     "green",
+     "Software Engineer"
+    ],
+    " · Hewlett Packard Enterprise"
+   ],
+   [
+    [
+     "green",
+     "MSc Artificial Intelligence"
+    ],
+    " · University of Limerick"
+   ],
+   [
+    [
+     "dim",
+     "diving, sailing and marine science on the side"
+    ]
+   ]
+  ],
+  ".my-journey.sh": [
+   "#!/bin/sh",
+   "# the long way round, one pixel scene per stop",
+   "for stop in west music barcelona galway-study developer nice galway-work dingle france marine; do",
+   "  show \"$stop\"",
+   "done"
+  ],
+  "cv": {
+   "sample.txt": [
+    [
+     [
+      "bold",
+      "work"
+     ]
+    ],
+    [
+     "  ",
+     [
+      "green",
+      "Sample Role A"
+     ],
+     " · Example Organisation Alpha",
+     [
+      "dim",
+      "  2023–now"
+     ]
+    ],
+    [
+     "  ",
+     [
+      "green",
+      "Sample Role B"
+     ],
+     " · Example Organisation Beta",
+     [
+      "dim",
+      "  2019–2023"
+     ]
+    ],
+    [
+     [
+      "bold",
+      "education"
+     ]
+    ],
+    [
+     "  ",
+     [
+      "green",
+      "Sample Degree"
+     ],
+     " · Example University One"
+    ]
+   ]
+  },
+  "notes": {
+   "first-sample-note.md": [
+    "---",
+    "title: A first sample note",
+    "description: A short note on how this site is built.",
+    "draft: true",
+    "---"
+   ],
+   "second-sample-note.md": [
+    "---",
+    "title: A second sample note",
+    "description: Another short note, about keeping tools small.",
+    "draft: true",
+    "---"
+   ],
+   "third-sample-note.md": [
+    "---",
+    "title: A third sample note",
+    "description: One more, about testing first.",
+    "draft: true",
+    "---"
+   ]
+  },
+  "projects": {
+   "josh-quinn.github.io": {
+    "README.md": [
+     "# josh-quinn.github.io",
+     "This site: static pages on technical paper drawn in CSS, built test-first.",
+     [
+      [
+       "dim",
+       "typescript · updated 2026-11-23"
+      ]
+     ]
+    ]
+   },
+   "jq-skills": {
+    "README.md": [
+     "# jq-skills",
+     "Agent skills for privacy audits, repo set-up and OpenSSF badges.",
+     [
+      [
+       "dim",
+       "python · updated 2026-11-21"
+      ]
+     ]
+    ]
+   },
+   "fu": {
+    "README.md": [
+     "# fu",
+     "Park ideas mid-session, file them under the job you're on, and resume Claude Code or Copilot sessions later",
+     [
+      [
+       "dim",
+       "python · updated 2026-11-15"
+      ]
+     ]
+    ]
+   },
+   "homebrew-tap": {
+    "README.md": [
+     "# homebrew-tap",
+     "Homebrew tap for ali",
+     [
+      [
+       "dim",
+       "ruby · updated 2026-11-09"
+      ]
+     ]
+    ]
+   },
+   "ali": {
+    "README.md": [
+     "# ali",
+     "Create, find and organise zsh aliases, sub-aliases, placeholders and environments from the terminal, without touching .zshrc",
+     [
+      [
+       "dim",
+       "go · updated 2026-11-09"
+      ]
+     ]
+    ]
+   },
+   "task-dashboard": {
+    "README.md": [
+     "# task-dashboard",
+     "No description on GitHub yet.",
+     [
+      [
+       "dim",
+       "javascript · updated 2026-10-25"
+      ]
+     ]
+    ]
+   },
+   "mini": {
+    "README.md": [
+     "# mini",
+     "Disposable Copilot sessions on the command line.",
+     [
+      [
+       "dim",
+       "sample text for the mockup: the real README and --help are needed"
+      ]
+     ]
+    ]
+   }
+  }
+ }
+}
