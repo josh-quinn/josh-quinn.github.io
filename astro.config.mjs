@@ -32,6 +32,7 @@ const contentFile = (name) => {
 };
 const siteContent = {
   name: 'site-content',
+  enforce: 'pre', // before the tsconfig `paths` alias, which would resolve @content/* to src/content
   resolveId(id) {
     return id.startsWith('@content/') ? contentFile(id.slice('@content/'.length)) : null;
   },
